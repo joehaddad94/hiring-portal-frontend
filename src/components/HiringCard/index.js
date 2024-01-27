@@ -203,7 +203,7 @@ const HiringCard = ({
       >
         <div
           className={`hiring-card-image-container hiring-card-image-container-${bootcamp.toLowerCase()}`}
-          style={{ backgroundImage: `url(${coverImage})` }}
+          style={{ backgroundImage: `url("${coverImage}")` }}
         />
         <div className={"hiring-card-footer"}>
           <Stack
