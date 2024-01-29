@@ -45,7 +45,7 @@ function disableScroll() {
     // Get the current page scroll position
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
     const scrollLeft = window.scrollX || document.documentElement.scrollLeft;
-  
+
     window.onscroll = function() {
         window.scrollTo(scrollLeft, scrollTop);
     };
@@ -61,15 +61,15 @@ const HiringPortal = () => {
   const queryParams = new URLSearchParams(location.search);
 
   const { data: user, isLoading: isLoadingUser } = hooks.useCurrentUser();
-  
-  // common filters 
+
+  // common filters
   const [ languages, setLanguages ] = useState([]);
   const [ projectTypes, setProjectTypes ] = useState([]);
   const [ favoritesOnly, setFavoritesOnly ] = useState(false);
 
   const [ bootcamp, setBootcamp ] = useState(queryParams.get('bootcamp'));
-  
-  // fsd filters 
+
+  // fsd filters
   const [ databaseTechnologies, setDatabaseTech ] = useState([]);
   const [ cloudPlatforms, setCloudPlatforms ] = useState([]);
   const [ dataVisualizationTools, setDataVisualization ] = useState([]);
@@ -77,17 +77,18 @@ const HiringPortal = () => {
   const [ filters, setFilters ] = useState({ bootcamp });
 
   const { data: students, isLoading: isLoadingStudents, refetch } = hooks.useStudents({ filters });
-	
+	const [studentsData, setStudentsData] = useState([]);
+
 	// uix animations
 	const [ openOverlay, setOpenOverlay ] = useState(-1);
 	const [ transform, setTransform ] = useState({ x: 0, y: 0 });
 	const theme = useTheme();
-  
+
 
   const isSmall = useMediaQuery(theme.breakpoints.down("md"));
   const isSM = useMediaQuery(theme.breakpoints.down("sm"));
 
-  
+
   const bootcampColor = useMemo(() => {
     const { palette } = theme;
     switch (bootcamp) {
@@ -103,7 +104,7 @@ const HiringPortal = () => {
 
 
 	useEffect(() => {
-		openOverlay === -1 ? enableScroll(): disableScroll(); 
+		openOverlay === -1 ? enableScroll(): disableScroll();
 	},[openOverlay]);
 
   useEffect(() => {
@@ -121,7 +122,7 @@ const HiringPortal = () => {
     setDataVisualization([]);
     setFilters({
       favorite: false,
-			bootcamp 
+			bootcamp
     });
   };
 
@@ -136,8 +137,26 @@ const HiringPortal = () => {
   useEffect(() => {
     portalAccessed({ user });
   }, [user]);
-	
+
 	console.log(transform, openOverlay);
+
+	useEffect(()=>{
+		if(students && Array.isArray(students)){
+			const sorted = students.reduce((updated, current) => {
+				const priority = current.priority;
+				updated[priority] = [...(updated[priority] || []), current];
+
+				return updated;
+			}, {})
+
+			const grouped = Object.values(sorted);
+
+			const data = grouped.flatMap((group) => group.sort((a, b) => a.name.localeCompare(b.name)));
+
+			setStudentsData(data);
+		}
+	}, [students])
+
   return (
     <div className={"hiring-portal-wrapper"}>
       <div className={"hiring-portal-container"}>
@@ -161,7 +180,7 @@ const HiringPortal = () => {
 						<Typography mb={bootcamp === 'UIX' ? 2: 5} mt={2} variant='h5' fontWeight={800} fontSize={isSmall ? isSM ? 10 : 13 : 18} color='#888888'>
 							<span style={{marginRight:'7px'}}>//</span> {portalData[bootcamp]?.below_title}
 						</Typography>
-						{bootcamp !== 'UIX' && 
+						{bootcamp !== 'UIX' &&
 						<div className='filters-wrapper'>
               <Stack my={2} flexDirection='row' alignItems='center' justifyContent='space-between'>
                 <Typography fontWeight={800} textTransform='uppercase' fontSize={isSM ? 11 : 17} variant='h6' color='#A5A6A9'>Filter By</Typography>
@@ -225,7 +244,7 @@ const HiringPortal = () => {
 									</div>
 								</>
 								}
-            { bootcamp === 'FSD' && 
+            { bootcamp === 'FSD' &&
             <>
                 <div
 									style={{
@@ -341,7 +360,7 @@ const HiringPortal = () => {
 										>
 											Only Favorites
 										</Typography>
-										
+
 									</div>
 								</div>
 							</div>
@@ -390,18 +409,17 @@ const HiringPortal = () => {
 					</div>
 				</div>
 				<div onClick={() => {setOpenOverlay(-1); setTransform({x:0, y:0})}} className={`card-overlay ${openOverlay !== -1 && 'open'}`} />
-				
+
 				<Grid container spacing={isSM ? 0 : isSmall ? 2 : 5} my={3}>
 					{ isLoadingUser || isLoadingStudents ? (
 						<Loader SELogo />
 					) : (
 						<>
 							{
-								students && Array.isArray(students) && students.length > 0 
-								? 
+								students && Array.isArray(students) && students.length > 0
+								?
 								(
-									// sort student in alphabetical order
-								students.sort((a, b) => a.name.localeCompare(b.name)).map((props, index) => (
+								studentsData.map((props, index) => (
 									<Grid
 										sx={{ transition:'.3s ease-out',postition: 'relative', zIndex: openOverlay === index ? 100 : 0, transform: openOverlay === index ? `translate(${transform.x}px, ${transform.y}px)`: 'translate(0px,0px)'}}
 										key={`card-${props.id}`}

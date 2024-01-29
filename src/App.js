@@ -5,7 +5,7 @@ import AuthRoute from "./router/AuthRoute";
 import LoginRedirect from "./pages/LoginRedirect";
 
 const App = () => {
-  
+
   return (
       <Switch>
           <Route exact path="/connect/:providerName" component={LoginRedirect} />
