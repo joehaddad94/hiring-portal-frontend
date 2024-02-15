@@ -457,7 +457,7 @@ const HiringPortal = () => {
 					</>
 					)}
 				</Grid>
-        <Grid container spacing={3} mt={5}>
+        {/* <Grid container spacing={3} mt={5}>
           <Grid item xs={12}>
             <Typography sx={{fontWeight: '900'}} variant={isSmall ? "h5" : "h3"} textAlign={"center"}>
               Our Funding Partners
@@ -491,7 +491,7 @@ const HiringPortal = () => {
               />
             </div>
           </Grid>
-        </Grid>
+        </Grid> */}
       </div>
     </div>
   );
