@@ -15,7 +15,7 @@ const AuthRoute = ({ component: Component, ...args }) => {
     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIsImlhdCI6MTcxNTI0MTQ5MiwiZXhwIjoxNzE3ODMzNDkyfQ.sXrAxj3JXmUZ7IyshHx1ZiqRYs3WepGxq5dUbXcmvho"
   );
   // const { push } = useHistory();
-  console.log(isLoggedIn);
+  //   console.log(isLoggedIn);
   const { data: dbUser, isLoading: isLoadingUser } = hooks.useCurrentUser();
   // // useEffect(() => {
   // //     if(user) {
