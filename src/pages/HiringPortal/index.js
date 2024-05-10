@@ -137,8 +137,6 @@ const HiringPortal = () => {
     portalAccessed({ user });
   }, [user]);
 
-  console.log(transform, openOverlay);
-
   useEffect(() => {
     if (students && Array.isArray(students)) {
       const sorted = students.reduce((updated, current) => {
@@ -235,20 +233,24 @@ const HiringPortal = () => {
                 >
                   Filter By
                 </Typography>
-                {bootcamp !== "UIX" && (
-                  <Typography
-                    onClick={() => reset()}
-                    fontWeight={800}
-                    fontSize={isSM ? 11 : 14}
-                    variant="h6"
-                    color="#A5A6A9"
-                    sx={{ cursor: "pointer" }}
-                  >
-                    reset all
-                  </Typography>
-                )}
+                {/* {bootcamp !== "UIX" && ( */}
+                <Typography
+                  onClick={() => reset()}
+                  fontWeight={800}
+                  fontSize={isSM ? 11 : 14}
+                  variant="h6"
+                  color="#A5A6A9"
+                  sx={{ cursor: "pointer" }}
+                >
+                  reset all
+                </Typography>
+                {/* )} */}
               </Stack>
-              <div className="filter-by-container">
+              <div
+                className={`filter-by-container ${
+                  bootcamp === "UIX" ? "column" : ""
+                }`}
+              >
                 {/* {bootcamp !== "UIX" && ( */}
                 <>
                   <div
@@ -280,37 +282,39 @@ const HiringPortal = () => {
                       )}
                     />
                   </div>
-                  <div
-                    style={{
-                      width: !isSmall ? "50%" : "100%",
-                      flexBasis: !isSmall ? "50%" : "100%",
-                      padding: !isSmall ? "0 0 0 10px" : "5px 0",
-                      marginTop: !isSmall ? 0 : 20,
-                    }}
-                  >
-                    <Autocomplete
-                      multiple
-                      size="small"
-                      value={languages}
-                      onChange={(e, newValue) => {
-                        setLanguages(newValue);
+                  {bootcamp !== "UIX" && (
+                    <div
+                      style={{
+                        width: !isSmall ? "50%" : "100%",
+                        flexBasis: !isSmall ? "50%" : "100%",
+                        padding: !isSmall ? "0 0 0 10px" : "5px 0",
+                        marginTop: !isSmall ? 0 : 20,
                       }}
-                      options={bootcamps_languages[bootcamp]}
-                      filterSelectedOptions
-                      sx={{
-                        fontSize: isSM ? 11 : 16,
-                        zIndex: "10000000000",
-                      }}
-                      renderInput={(params) => (
-                        <CustomTextField
-                          {...params}
-                          id={"languages"}
-                          variant={"filled"}
-                          label="Technologies Used"
-                        />
-                      )}
-                    />
-                  </div>
+                    >
+                      <Autocomplete
+                        multiple
+                        size="small"
+                        value={languages}
+                        onChange={(e, newValue) => {
+                          setLanguages(newValue);
+                        }}
+                        options={bootcamps_languages[bootcamp]}
+                        filterSelectedOptions
+                        sx={{
+                          fontSize: isSM ? 11 : 16,
+                          zIndex: "10000000000",
+                        }}
+                        renderInput={(params) => (
+                          <CustomTextField
+                            {...params}
+                            id={"languages"}
+                            variant={"filled"}
+                            label="Technologies Used"
+                          />
+                        )}
+                      />
+                    </div>
+                  )}
                 </>
                 {/* )} */}
                 {bootcamp === "FSD" && (
