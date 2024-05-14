@@ -1,10 +1,5 @@
 import React from "react";
-import {
-  Box,
-  Dialog,
-  Grid,
-  Typography,
-} from "@mui/material";
+import { Box, Dialog, Grid, Typography } from "@mui/material";
 import YouTube from "react-youtube";
 import { SE_GREY } from "../../utils/constants/colors";
 import "./styles.scss";
@@ -19,11 +14,10 @@ import {
   interviewBooked,
   videoPlayed,
   viewCVLog,
-  liveProjectPressed
+  liveProjectPressed,
 } from "../../logger/analyticsTracking";
 import { hooks } from "../../api";
 import CustomButton from "../ui-components/CustomButton";
-
 
 const HiringDialog = ({
   calendly,
@@ -35,18 +29,17 @@ const HiringDialog = ({
   images,
   projectURL,
   hiringStatus,
-	bootcamp,
+  bootcamp,
   behance,
   ...props
 }) => {
-
   const { data: user } = hooks.useCurrentUser();
 
   const analyticsBasicParams = () => {
     return {
-      user, graduateProfile: 
-      name, 
-      bootcamp
+      user,
+      graduateProfile: name,
+      bootcamp,
     };
   };
 
@@ -64,7 +57,9 @@ const HiringDialog = ({
 
   return (
     <Dialog {...props} className={"card-modal-dialog"}>
-      <div className={`card-modal-main card-modal-main-${bootcamp?.toLowerCase()}`}>
+      <div
+        className={`card-modal-main card-modal-main-${bootcamp?.toLowerCase()}`}
+      >
         <Grid container spacing={3}>
           <Grid item xs={12}>
             <div style={{ display: "flex", placeContent: "space-between" }}>
@@ -88,7 +83,7 @@ const HiringDialog = ({
                   onChange={handleChange}
                   variant="fullWidth"
                   aria-label="lab API tabs example"
-									sx={{color:'black'}}
+                  sx={{ color: "black" }}
                 >
                   <Tab color="red" label="Student Profile" value="1" />
                 </TabList>
@@ -105,40 +100,46 @@ const HiringDialog = ({
                 </Grid>
                 <Grid item xs={12}>
                   <div className={"card-modal-footer"}>
-										<Grid container spacing={1}>
-											<Grid item xs={12} sm={6} md={6} lg={6}>
-												<SEButton
-													variant={"contained"}
-													fullWidth
-													color={"secondary"}
-													disableElevation
-													href={pdf}
-													target="_blank"
-													onClick={() => {
-														viewCVLog({ ...analyticsBasicParams() });
-													}}
-												>
-													View CV
-												</SEButton>
-											</Grid>
-											<Grid item xs={12} sm={6} md={6} lg={6}>
-												<CustomButton
-													className={`${bootcamp?.toLowerCase()}-button`}
-													onClick={() =>
-														interviewBooked({ ...analyticsBasicParams() })
-													}
-                          href={calendly}
-                          target="_blank"
-													fullWidth
-													disableElevation
-												>
-													Book Interview
-												</CustomButton>
-											</Grid>
-                      <Grid item xs={12} sm={bootcamp === "FSD" ? 6 : 12} md={bootcamp === "FSD" ? 6 : 12} lg={bootcamp === "FSD" ? 6 : 12}>
+                    <Grid container spacing={1}>
+                      <Grid item xs={12} sm={6} md={6} lg={6}>
                         <SEButton
                           variant={"contained"}
-                          color='secondary'
+                          fullWidth
+                          color={"secondary"}
+                          disableElevation
+                          href={pdf}
+                          target="_blank"
+                          onClick={() => {
+                            viewCVLog({ ...analyticsBasicParams() });
+                          }}
+                        >
+                          View CV
+                        </SEButton>
+                      </Grid>
+                      <Grid item xs={12} sm={6} md={6} lg={6}>
+                        <CustomButton
+                          className={`${bootcamp?.toLowerCase()}-button`}
+                          onClick={() =>
+                            interviewBooked({ ...analyticsBasicParams() })
+                          }
+                          href={calendly}
+                          target="_blank"
+                          fullWidth
+                          disableElevation
+                        >
+                          Book Interview
+                        </CustomButton>
+                      </Grid>
+                      <Grid
+                        item
+                        xs={12}
+                        sm={bootcamp === "FSD" ? 6 : 12}
+                        md={bootcamp === "FSD" ? 6 : 12}
+                        lg={bootcamp === "FSD" ? 6 : 12}
+                      >
+                        <SEButton
+                          variant={"contained"}
+                          color="secondary"
                           sx={{
                             backgroundColor: SE_GREY,
                             color: "white",
@@ -151,29 +152,33 @@ const HiringDialog = ({
                           }
                           disableElevation
                         >
-                          View Github
+                          {bootcamp === "UIX"
+                            ? "View Portfolio"
+                            : "View Github"}
                         </SEButton>
                       </Grid>
-                      {bootcamp === "FSD" && <Grid item xs={12} sm={6} md={6} lg={6}>
-                        <SEButton
-                          variant={"contained"}
-                          color='secondary'
-                          sx={{
-                            backgroundColor: SE_GREY,
-                            color: "white",
-                          }}
-                          fullWidth
-                          href={projectURL}
-                          target="_blank"
-                          onClick={() => 
-                            liveProjectPressed({ ...analyticsBasicParams() })
-                          }
-                          disableElevation
-                        >
-                          Live Project
-                        </SEButton>
-                      </Grid>}
-										</Grid>
+                      {bootcamp === "FSD" && (
+                        <Grid item xs={12} sm={6} md={6} lg={6}>
+                          <SEButton
+                            variant={"contained"}
+                            color="secondary"
+                            sx={{
+                              backgroundColor: SE_GREY,
+                              color: "white",
+                            }}
+                            fullWidth
+                            href={projectURL}
+                            target="_blank"
+                            onClick={() =>
+                              liveProjectPressed({ ...analyticsBasicParams() })
+                            }
+                            disableElevation
+                          >
+                            Live Project
+                          </SEButton>
+                        </Grid>
+                      )}
+                    </Grid>
                   </div>
                 </Grid>
               </TabPanel>

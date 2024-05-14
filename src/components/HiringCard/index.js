@@ -199,10 +199,12 @@ const HiringCard = ({
         )}
       </div>
       <div
-        className={`hiring-card-container hiring-card-container-${bootcamp.toLowerCase()}`}
+        // className={`hiring-card-container hiring-card-container-${bootcamp.toLowerCase()}`}
+        className={"hiring-card-container hiring-card-container"}
       >
         <div
-          className={`hiring-card-image-container hiring-card-image-container-${bootcamp.toLowerCase()}`}
+          // className={`hiring-card-image-container hiring-card-image-container-${bootcamp.toLowerCase()}`}
+          className={"hiring-card-image-container hiring-card-image-container"}
           style={{ backgroundImage: `url("${coverImage}")` }}
         />
         <div className={"hiring-card-footer"}>
@@ -309,7 +311,13 @@ const HiringCard = ({
                 </SEButton>
               </Grid>
 
-              <Grid item xs={12} sm={12} md={bootcamp === "FSD" ? 6:12} lg={bootcamp === "FSD" ? 6:12}>
+              <Grid
+                item
+                xs={12}
+                sm={12}
+                md={bootcamp === "FSD" ? 6 : 12}
+                lg={bootcamp === "FSD" ? 6 : 12}
+              >
                 <SEButton
                   variant={"contained"}
                   color={"secondary"}
@@ -321,32 +329,34 @@ const HiringCard = ({
                   }}
                   onClick={() => githubPressed({ ...analyticsBasicParams() })}
                   fullWidth
-                  href={github}
+                  href={bootcamp === "UIX" ? projectURL : github}
                   target="_blank"
                 >
-                  View Github
+                  {bootcamp === "UIX" ? "View Project" : "View Github"}
                 </SEButton>
               </Grid>
-              {bootcamp === "FSD" && <Grid item xs={12} sm={12} md={6} lg={6}>
-                <SEButton
-                  variant={"contained"}
-                  color={"secondary"}
-                  disableElevation
-                  sx={{
-                    height: "40px",
-                    backgroundColor: SE_GREY,
-                    color: "white",
-                  }}
-                  onClick={() =>
-                    liveProjectPressed({ ...analyticsBasicParams() })
-                  }
-                  fullWidth
-                  href={projectURL}
-                  target="_blank"
-                >
-                  Live Project
-                </SEButton>
-              </Grid>}
+              {bootcamp === "FSD" && (
+                <Grid item xs={12} sm={12} md={6} lg={6}>
+                  <SEButton
+                    variant={"contained"}
+                    color={"secondary"}
+                    disableElevation
+                    sx={{
+                      height: "40px",
+                      backgroundColor: SE_GREY,
+                      color: "white",
+                    }}
+                    onClick={() =>
+                      liveProjectPressed({ ...analyticsBasicParams() })
+                    }
+                    fullWidth
+                    href={projectURL}
+                    target="_blank"
+                  >
+                    Live Project
+                  </SEButton>
+                </Grid>
+              )}
             </Grid>
           </>
         </div>
@@ -363,4 +373,3 @@ const HiringCard = ({
 };
 
 export default HiringCard;
-
