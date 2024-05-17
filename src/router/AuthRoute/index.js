@@ -9,11 +9,11 @@ import { useAuth0 } from "@auth0/auth0-react";
 
 const AuthRoute = ({ component: Component, ...args }) => {
   const { isLoading, isAuthenticated, loginWithRedirect, user } = useAuth0();
-  const isLoggedIn = Cookies.get("se-token");
-  // const isLoggedIn = Cookies.set(
-  //   "se-token",
-  //   ""
-  // );
+  // const isLoggedIn = Cookies.get("se-token");
+  const isLoggedIn = Cookies.set(
+    "se-token",
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIsImlhdCI6MTcxNTkzMzU3MCwiZXhwIjoxNzE4NTI1NTcwfQ.o2_bhlcrA_RTjHsSjzWgD3mpaNy2K-vyZJv5ls2yb6w"
+  );
   // const { push } = useHistory();
   //   console.log(isLoggedIn);
   const { data: dbUser, isLoading: isLoadingUser } = hooks.useCurrentUser();
