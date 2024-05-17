@@ -85,12 +85,12 @@ const HiringPortal = () => {
   const [openOverlay, setOpenOverlay] = useState(-1);
   const [transform, setTransform] = useState({ x: 0, y: 0 });
   const theme = useTheme();
+  const { palette } = theme;
 
   const isSmall = useMediaQuery(theme.breakpoints.down("md"));
   const isSM = useMediaQuery(theme.breakpoints.down("sm"));
 
   const bootcampColor = useMemo(() => {
-    const { palette } = theme;
     switch (bootcamp) {
       case "FSW":
         return palette.primary.main;
@@ -102,6 +102,31 @@ const HiringPortal = () => {
         return palette.primary.main;
     }
   }, [location, bootcamp]);
+
+  const getLookingForQuestions = (bootcamp) => {
+    const lookingForQuestions = [];
+
+    if (bootcamp !== "FSW") {
+      lookingForQuestions.push({
+        question: `<span>Are you looking for a <span style="color:${palette.primary.main}">Full Stack Developer? </span></span>`,
+        link: "FSW",
+      });
+    }
+    if (bootcamp !== "FSD") {
+      lookingForQuestions.push({
+        question: `<span>Are you looking for a <span style="color:${palette.fsd.main}">Data Engineer? </span></span>`,
+        link: "FSD",
+      });
+    }
+    if (bootcamp !== "UIX") {
+      lookingForQuestions.push({
+        question: `<span>Are you looking for a <span style="color:${palette.uix.main}">UIX Designer? </span></span>`,
+        link: "UIX",
+      });
+    }
+
+    return lookingForQuestions;
+  };
 
   useEffect(() => {
     openOverlay === -1 ? enableScroll() : disableScroll();
@@ -498,6 +523,28 @@ const HiringPortal = () => {
                 variant={"h6"}
                 fontSize={isSmall ? (isSM ? 10 : 13) : 15}
               >
+                {getLookingForQuestions(bootcamp).map((item, index) => {
+                  return (
+                    <div key={index}>
+                      <span
+                        dangerouslySetInnerHTML={{ __html: item.question }}
+                      />
+                      <a
+                        href={`/?bootcamp=${item?.link}`}
+                        style={{ color: `unset` }}
+                      >
+                        Click here
+                      </a>
+                    </div>
+                  );
+                })}
+              </Typography>
+              <div className="spacer"></div>
+              <Typography
+                sx={{ fontWeight: "400" }}
+                variant={"h6"}
+                fontSize={isSmall ? (isSM ? 10 : 13) : 15}
+              >
                 Can't find what you're looking for? Some students might have
                 in-depth knowledge in specific technologies and didn't use them
                 in the final project. Please reach out to{" "}
@@ -542,19 +589,7 @@ const HiringPortal = () => {
                     lg={4}
                     mt={2}
                   >
-                    {/* {bootcamp === "UIX" ? (
-                      <UIXHiringCard
-                        setTransform={setTransform}
-                        openOverlay={openOverlay}
-                        index={index}
-                        setOpenOverlay={setOpenOverlay}
-                        key={props.id}
-                        {...props}
-                        bootcamp={bootcamp}
-                      />
-                    ) : ( */}
                     <HiringCard key={props.id} {...props} bootcamp={bootcamp} />
-                    {/* )} */}
                   </Grid>
                 ))
               ) : (

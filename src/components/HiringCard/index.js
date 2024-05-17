@@ -89,6 +89,8 @@ const HiringCard = ({
         return "primary";
       case "FSD":
         return "fsd";
+      case "UIX":
+        return "uix";
       default:
         return "primary";
     }
