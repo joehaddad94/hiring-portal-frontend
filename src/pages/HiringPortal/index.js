@@ -85,12 +85,12 @@ const HiringPortal = () => {
   const [openOverlay, setOpenOverlay] = useState(-1);
   const [transform, setTransform] = useState({ x: 0, y: 0 });
   const theme = useTheme();
+  const { palette } = theme;
 
   const isSmall = useMediaQuery(theme.breakpoints.down("md"));
   const isSM = useMediaQuery(theme.breakpoints.down("sm"));
 
   const bootcampColor = useMemo(() => {
-    const { palette } = theme;
     switch (bootcamp) {
       case "FSW":
         return palette.primary.main;
@@ -102,6 +102,31 @@ const HiringPortal = () => {
         return palette.primary.main;
     }
   }, [location, bootcamp]);
+
+  const getLookingForQuestions = (bootcamp) => {
+    const lookingForQuestions = [];
+
+    if (bootcamp !== "FSW") {
+      lookingForQuestions.push({
+        question: `<span>Are you looking for a <span style="color:${palette.primary.main}">Full Stack Developer? </span></span>`,
+        link: "FSW",
+      });
+    }
+    if (bootcamp !== "FSD") {
+      lookingForQuestions.push({
+        question: `<span>Are you looking for a <span style="color:${palette.fsd.main}">Data Engineer? </span></span>`,
+        link: "FSD",
+      });
+    }
+    if (bootcamp !== "UIX") {
+      lookingForQuestions.push({
+        question: `<span>Are you looking for a <span style="color:${palette.uix.main}">UIX Designer? </span></span>`,
+        link: "UIX",
+      });
+    }
+
+    return lookingForQuestions;
+  };
 
   useEffect(() => {
     openOverlay === -1 ? enableScroll() : disableScroll();
@@ -136,8 +161,6 @@ const HiringPortal = () => {
   useEffect(() => {
     portalAccessed({ user });
   }, [user]);
-
-  console.log(transform, openOverlay);
 
   useEffect(() => {
     if (students && Array.isArray(students)) {
@@ -218,282 +241,305 @@ const HiringPortal = () => {
               <span style={{ marginRight: "7px" }}>//</span>{" "}
               {portalData[bootcamp]?.below_title}
             </Typography>
-            {bootcamp !== "UIX" && (
-              <div className="filters-wrapper">
-                <Stack
-                  my={2}
-                  flexDirection="row"
-                  alignItems="center"
-                  justifyContent="space-between"
+            {/* {bootcamp !== "UIX" && ( */}
+            <div className="filters-wrapper">
+              <Stack
+                my={2}
+                flexDirection="row"
+                alignItems="center"
+                justifyContent="space-between"
+              >
+                <Typography
+                  fontWeight={800}
+                  textTransform="uppercase"
+                  fontSize={isSM ? 11 : 17}
+                  variant="h6"
+                  color="#A5A6A9"
                 >
-                  <Typography
-                    fontWeight={800}
-                    textTransform="uppercase"
-                    fontSize={isSM ? 11 : 17}
-                    variant="h6"
-                    color="#A5A6A9"
-                  >
-                    Filter By
-                  </Typography>
-                  {bootcamp !== "UIX" && (
-                    <Typography
-                      onClick={() => reset()}
-                      fontWeight={800}
-                      fontSize={isSM ? 11 : 14}
-                      variant="h6"
-                      color="#A5A6A9"
-                      sx={{ cursor: "pointer" }}
-                    >
-                      reset all
-                    </Typography>
-                  )}
-                </Stack>
-                <div className="filter-by-container">
-                  {bootcamp !== "UIX" && (
-                    <>
-                      <div
-                        style={{
-                          width: !isSmall ? "50%" : "100%",
-                          flexBasis: !isSmall ? "50%" : "100%",
-                        }}
-                      >
-                        <Autocomplete
-                          multiple
-                          size="small"
-                          value={projectTypes}
-                          onChange={(e, newValue) => {
-                            setProjectTypes(newValue);
-                          }}
-                          options={bootcamps_project_types[bootcamp]}
-                          filterSelectedOptions
-                          sx={{
-                            fontSize: isSM ? 11 : 16,
-                            zIndex: "10000000000",
-                          }}
-                          renderInput={(params) => (
-                            <CustomTextField
-                              {...params}
-                              id={"languages"}
-                              variant={"filled"}
-                              label="Project Type"
-                            />
-                          )}
-                        />
-                      </div>
-                      <div
-                        style={{
-                          width: !isSmall ? "50%" : "100%",
-                          flexBasis: !isSmall ? "50%" : "100%",
-                          padding: !isSmall ? "0 0 0 10px" : "5px 0",
-                          marginTop: !isSmall ? 0 : 20,
-                        }}
-                      >
-                        <Autocomplete
-                          multiple
-                          size="small"
-                          value={languages}
-                          onChange={(e, newValue) => {
-                            setLanguages(newValue);
-                          }}
-                          options={bootcamps_languages[bootcamp]}
-                          filterSelectedOptions
-                          sx={{
-                            fontSize: isSM ? 11 : 16,
-                            zIndex: "10000000000",
-                          }}
-                          renderInput={(params) => (
-                            <CustomTextField
-                              {...params}
-                              id={"languages"}
-                              variant={"filled"}
-                              label="Technologies Used"
-                            />
-                          )}
-                        />
-                      </div>
-                    </>
-                  )}
-                  {bootcamp === "FSD" && (
-                    <>
-                      <div
-                        style={{
-                          width: !isSmall ? "33%" : "100%",
-                          flexBasis: !isSmall ? "33%" : "100%",
-                          marginTop: "20px",
-                        }}
-                      >
-                        <Autocomplete
-                          multiple
-                          size="small"
-                          value={cloudPlatforms}
-                          onChange={(e, newValue) => {
-                            setCloudPlatforms(newValue);
-                          }}
-                          options={fsd_filters["Cloud Platforms"]}
-                          filterSelectedOptions
-                          sx={{
-                            fontSize: isSM ? 11 : 16,
-                            zIndex: "10000000000",
-                          }}
-                          renderInput={(params) => (
-                            <CustomTextField
-                              {...params}
-                              id={"Cloud_Platforms"}
-                              variant={"filled"}
-                              label="Cloud Platforms"
-                            />
-                          )}
-                        />
-                      </div>
-                      <div
-                        style={{
-                          width: !isSmall ? "33%" : "100%",
-                          flexBasis: !isSmall ? "33%" : "100%",
-                          marginTop: "20px",
-                          padding: !isSmall ? "0 0 0 10px" : "5px 0",
-                        }}
-                      >
-                        <Autocomplete
-                          multiple
-                          size="small"
-                          value={dataVisualizationTools}
-                          onChange={(e, newValue) => {
-                            setDataVisualization(newValue);
-                          }}
-                          options={fsd_filters["Data Visualization"]}
-                          filterSelectedOptions
-                          sx={{
-                            fontSize: isSM ? 11 : 16,
-                            zIndex: "10000000000",
-                          }}
-                          renderInput={(params) => (
-                            <CustomTextField
-                              {...params}
-                              id={"Data_Visualization "}
-                              variant={"filled"}
-                              label="Data Visualization"
-                            />
-                          )}
-                        />
-                      </div>
-                      <div
-                        style={{
-                          width: !isSmall ? "33%" : "100%",
-                          flex: 1,
-                          marginTop: "20px",
-                          padding: !isSmall ? "0 0 0 10px" : "5px 0",
-                        }}
-                      >
-                        <Autocomplete
-                          multiple
-                          size="small"
-                          value={databaseTechnologies}
-                          onChange={(e, newValue) => {
-                            setDatabaseTech(newValue);
-                          }}
-                          options={fsd_filters["Database Technologies"]}
-                          // getOptionLabel={(option) => option.name}
-                          // groupBy={(option) => option.category}
-
-                          filterSelectedOptions
-                          sx={{
-                            fontSize: isSM ? 11 : 16,
-                            zIndex: "10000000000",
-                          }}
-                          renderInput={(params) => (
-                            <CustomTextField
-                              {...params}
-                              id={"Database_Technologies"}
-                              variant={"filled"}
-                              label="Database Technologies"
-                            />
-                          )}
-                        />
-                      </div>
-                    </>
-                  )}
+                  Filter By
+                </Typography>
+                {/* {bootcamp !== "UIX" && ( */}
+                <Typography
+                  onClick={() => reset()}
+                  fontWeight={800}
+                  fontSize={isSM ? 11 : 14}
+                  variant="h6"
+                  color="#A5A6A9"
+                  sx={{ cursor: "pointer" }}
+                >
+                  reset all
+                </Typography>
+                {/* )} */}
+              </Stack>
+              <div
+                className={`filter-by-container ${
+                  bootcamp === "UIX" ? "column" : ""
+                }`}
+              >
+                {/* {bootcamp !== "UIX" && ( */}
+                <>
                   <div
                     style={{
                       width: !isSmall ? "50%" : "100%",
                       flexBasis: !isSmall ? "50%" : "100%",
-                      padding: "5px 0",
                     }}
                   >
+                    <Autocomplete
+                      multiple
+                      size="small"
+                      value={projectTypes}
+                      onChange={(e, newValue) => {
+                        setProjectTypes(newValue);
+                      }}
+                      options={bootcamps_project_types[bootcamp]}
+                      filterSelectedOptions
+                      sx={{
+                        fontSize: isSM ? 11 : 16,
+                        zIndex: "10000000000",
+                      }}
+                      renderInput={(params) => (
+                        <CustomTextField
+                          {...params}
+                          id={"languages"}
+                          variant={"filled"}
+                          label="Project Type"
+                        />
+                      )}
+                    />
+                  </div>
+                  {bootcamp !== "UIX" && (
                     <div
                       style={{
-                        display: "flex",
-                        marginTop: "10px",
-                        alignItems: "center",
+                        width: !isSmall ? "50%" : "100%",
+                        flexBasis: !isSmall ? "50%" : "100%",
+                        padding: !isSmall ? "0 0 0 10px" : "5px 0",
+                        marginTop: !isSmall ? 0 : 20,
                       }}
                     >
-                      <Checkbox
-                        sx={{ color: "white" }}
-                        color="secondary"
+                      <Autocomplete
+                        multiple
                         size="small"
-                        checked={favoritesOnly}
-                        onChange={(event) =>
-                          setFavoritesOnly(event.target.checked)
-                        }
-                        inputProps={{ "aria-label": "controlled" }}
+                        value={languages}
+                        onChange={(e, newValue) => {
+                          setLanguages(newValue);
+                        }}
+                        options={bootcamps_languages[bootcamp]}
+                        filterSelectedOptions
+                        sx={{
+                          fontSize: isSM ? 11 : 16,
+                          zIndex: "10000000000",
+                        }}
+                        renderInput={(params) => (
+                          <CustomTextField
+                            {...params}
+                            id={"languages"}
+                            variant={"filled"}
+                            label="Technologies Used"
+                          />
+                        )}
                       />
-                      <Typography
-                        my={1}
-                        mr={isSM ? 1 : 2}
-                        variant={"h5"}
-                        fontSize={isSM ? 11 : 16}
-                      >
-                        Only Favorites
-                      </Typography>
                     </div>
-                  </div>
-                </div>
-                <Stack
-                  mt={2}
-                  mb={1}
-                  flexDirection="row"
-                  justifyContent="center"
+                  )}
+                </>
+                {/* )} */}
+                {bootcamp === "FSD" && (
+                  <>
+                    <div
+                      style={{
+                        width: !isSmall ? "33%" : "100%",
+                        flexBasis: !isSmall ? "33%" : "100%",
+                        marginTop: "20px",
+                      }}
+                    >
+                      <Autocomplete
+                        multiple
+                        size="small"
+                        value={cloudPlatforms}
+                        onChange={(e, newValue) => {
+                          setCloudPlatforms(newValue);
+                        }}
+                        options={fsd_filters["Cloud Platforms"]}
+                        filterSelectedOptions
+                        sx={{
+                          fontSize: isSM ? 11 : 16,
+                          zIndex: "10000000000",
+                        }}
+                        renderInput={(params) => (
+                          <CustomTextField
+                            {...params}
+                            id={"Cloud_Platforms"}
+                            variant={"filled"}
+                            label="Cloud Platforms"
+                          />
+                        )}
+                      />
+                    </div>
+                    <div
+                      style={{
+                        width: !isSmall ? "33%" : "100%",
+                        flexBasis: !isSmall ? "33%" : "100%",
+                        marginTop: "20px",
+                        padding: !isSmall ? "0 0 0 10px" : "5px 0",
+                      }}
+                    >
+                      <Autocomplete
+                        multiple
+                        size="small"
+                        value={dataVisualizationTools}
+                        onChange={(e, newValue) => {
+                          setDataVisualization(newValue);
+                        }}
+                        options={fsd_filters["Data Visualization"]}
+                        filterSelectedOptions
+                        sx={{
+                          fontSize: isSM ? 11 : 16,
+                          zIndex: "10000000000",
+                        }}
+                        renderInput={(params) => (
+                          <CustomTextField
+                            {...params}
+                            id={"Data_Visualization "}
+                            variant={"filled"}
+                            label="Data Visualization"
+                          />
+                        )}
+                      />
+                    </div>
+                    <div
+                      style={{
+                        width: !isSmall ? "33%" : "100%",
+                        flex: 1,
+                        marginTop: "20px",
+                        padding: !isSmall ? "0 0 0 10px" : "5px 0",
+                      }}
+                    >
+                      <Autocomplete
+                        multiple
+                        size="small"
+                        value={databaseTechnologies}
+                        onChange={(e, newValue) => {
+                          setDatabaseTech(newValue);
+                        }}
+                        options={fsd_filters["Database Technologies"]}
+                        // getOptionLabel={(option) => option.name}
+                        // groupBy={(option) => option.category}
+
+                        filterSelectedOptions
+                        sx={{
+                          fontSize: isSM ? 11 : 16,
+                          zIndex: "10000000000",
+                        }}
+                        renderInput={(params) => (
+                          <CustomTextField
+                            {...params}
+                            id={"Database_Technologies"}
+                            variant={"filled"}
+                            label="Database Technologies"
+                          />
+                        )}
+                      />
+                    </div>
+                  </>
+                )}
+                <div
+                  style={{
+                    width: !isSmall ? "50%" : "100%",
+                    flexBasis: !isSmall ? "50%" : "100%",
+                    padding: "5px 0",
+                  }}
                 >
-                  <CustomButton
-                    className={`${bootcamp?.toLowerCase()}-button`}
-                    sx={{
-                      height: isSM ? "35px" : "40px",
-                      color: "black",
-                      minWidth: isSM ? "150px" : "220px",
-                      fontSize: isSM ? "12px" : "16px",
-                    }}
-                    onClick={() => {
-                      setFilters({
-                        languages,
-                        projectTypes,
-                        favorite: favoritesOnly,
-                        bootcamp,
-                        databaseTechnologies: databaseTechnologies?.map(
-                          (item) => item.name
-                        ),
-                        cloudPlatforms,
-                        dataVisualizationTools,
-                      });
-                      searchLog({
-                        user,
-                        languages,
-                        projectTypes,
-                        favorite: favoritesOnly,
-                        bootcamp,
-                        databaseTechnologies: databaseTechnologies?.map(
-                          (item) => item.name
-                        ),
-                        cloudPlatforms,
-                        dataVisualizationTools,
-                      });
-                      refetch();
+                  <div
+                    style={{
+                      display: "flex",
+                      marginTop: "10px",
+                      alignItems: "center",
                     }}
                   >
-                    Show Results
-                  </CustomButton>
-                </Stack>
+                    <Checkbox
+                      sx={{ color: "white" }}
+                      color="secondary"
+                      size="small"
+                      checked={favoritesOnly}
+                      onChange={(event) =>
+                        setFavoritesOnly(event.target.checked)
+                      }
+                      inputProps={{ "aria-label": "controlled" }}
+                    />
+                    <Typography
+                      my={1}
+                      mr={isSM ? 1 : 2}
+                      variant={"h5"}
+                      fontSize={isSM ? 11 : 16}
+                    >
+                      Only Favorites
+                    </Typography>
+                  </div>
+                </div>
               </div>
-            )}
+              <Stack mt={2} mb={1} flexDirection="row" justifyContent="center">
+                <CustomButton
+                  className={`${bootcamp?.toLowerCase()}-button`}
+                  sx={{
+                    height: isSM ? "35px" : "40px",
+                    color: "black",
+                    minWidth: isSM ? "150px" : "220px",
+                    fontSize: isSM ? "12px" : "16px",
+                  }}
+                  onClick={() => {
+                    setFilters({
+                      languages,
+                      projectTypes,
+                      favorite: favoritesOnly,
+                      bootcamp,
+                      databaseTechnologies: databaseTechnologies?.map(
+                        (item) => item.name
+                      ),
+                      cloudPlatforms,
+                      dataVisualizationTools,
+                    });
+                    searchLog({
+                      user,
+                      languages,
+                      projectTypes,
+                      favorite: favoritesOnly,
+                      bootcamp,
+                      databaseTechnologies: databaseTechnologies?.map(
+                        (item) => item.name
+                      ),
+                      cloudPlatforms,
+                      dataVisualizationTools,
+                    });
+                    refetch();
+                  }}
+                >
+                  Show Results
+                </CustomButton>
+              </Stack>
+            </div>
+            {/* )} */}
             <Grid item xs={12} my={1} mt={4}>
+              <Typography
+                sx={{ fontWeight: "400" }}
+                variant={"h6"}
+                fontSize={isSmall ? (isSM ? 10 : 13) : 15}
+              >
+                {getLookingForQuestions(bootcamp).map((item, index) => {
+                  return (
+                    <div key={index}>
+                      <span
+                        dangerouslySetInnerHTML={{ __html: item.question }}
+                      />
+                      <a
+                        href={`/?bootcamp=${item?.link}`}
+                        style={{ color: `unset` }}
+                      >
+                        Click here
+                      </a>
+                    </div>
+                  );
+                })}
+              </Typography>
+              <div className="spacer"></div>
               <Typography
                 sx={{ fontWeight: "400" }}
                 variant={"h6"}
@@ -543,23 +589,7 @@ const HiringPortal = () => {
                     lg={4}
                     mt={2}
                   >
-                    {bootcamp === "UIX" ? (
-                      <UIXHiringCard
-                        setTransform={setTransform}
-                        openOverlay={openOverlay}
-                        index={index}
-                        setOpenOverlay={setOpenOverlay}
-                        key={props.id}
-                        {...props}
-                        bootcamp={bootcamp}
-                      />
-                    ) : (
-                      <HiringCard
-                        key={props.id}
-                        {...props}
-                        bootcamp={bootcamp}
-                      />
-                    )}
+                    <HiringCard key={props.id} {...props} bootcamp={bootcamp} />
                   </Grid>
                 ))
               ) : (
@@ -587,7 +617,7 @@ const HiringPortal = () => {
             </>
           )}
         </Grid>
-        <Grid container spacing={3} mt={5}>
+        {/* <Grid container spacing={3} mt={5}>
           <Grid item xs={12}>
             <Typography
               sx={{ fontWeight: "900" }}
@@ -629,7 +659,7 @@ const HiringPortal = () => {
               />
             </div>
           </Grid>
-        </Grid>
+        </Grid> */}
       </div>
     </div>
   );
