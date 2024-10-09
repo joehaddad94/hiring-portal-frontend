@@ -337,7 +337,7 @@ const HiringCard = ({
                   {bootcamp === "UIX" ? "View Project" : "View Github"}
                 </SEButton>
               </Grid>
-              {bootcamp === "FSD" && (
+              {/* {bootcamp === "FSD" && (
                 <Grid item xs={12} sm={12} md={6} lg={6}>
                   <SEButton
                     variant={"contained"}
@@ -358,7 +358,7 @@ const HiringCard = ({
                     Live Project
                   </SEButton>
                 </Grid>
-              )}
+              )} */}
             </Grid>
           </>
         </div>
