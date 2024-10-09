@@ -334,7 +334,11 @@ const HiringPortal = () => {
                             {...params}
                             id={"languages"}
                             variant={"filled"}
-                            label="Technologies Used"
+                            label={
+                              bootcamp === "FSD"
+                                ? "Languages"
+                                : "Technologies Used"
+                            }
                           />
                         )}
                       />
@@ -492,7 +496,7 @@ const HiringPortal = () => {
                       favorite: favoritesOnly,
                       bootcamp,
                       databaseTechnologies: databaseTechnologies?.map(
-                        (item) => item.name
+                        (item) => item
                       ),
                       cloudPlatforms,
                       dataVisualizationTools,
