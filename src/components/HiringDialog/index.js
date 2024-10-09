@@ -133,9 +133,12 @@ const HiringDialog = ({
                       <Grid
                         item
                         xs={12}
-                        sm={bootcamp === "FSD" ? 6 : 12}
-                        md={bootcamp === "FSD" ? 6 : 12}
-                        lg={bootcamp === "FSD" ? 6 : 12}
+                        // sm={bootcamp === "FSD" ? 6 : 12}
+                        // md={bootcamp === "FSD" ? 6 : 12}
+                        // lg={bootcamp === "FSD" ? 6 : 12}
+                        sm={12}
+                        md={12}
+                        lg={12}
                       >
                         <SEButton
                           variant={"contained"}
