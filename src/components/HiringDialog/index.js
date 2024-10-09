@@ -157,7 +157,7 @@ const HiringDialog = ({
                             : "View Github"}
                         </SEButton>
                       </Grid>
-                      {bootcamp === "FSD" && (
+                      {/* {bootcamp === "FSD" && (
                         <Grid item xs={12} sm={6} md={6} lg={6}>
                           <SEButton
                             variant={"contained"}
@@ -177,7 +177,7 @@ const HiringDialog = ({
                             Live Project
                           </SEButton>
                         </Grid>
-                      )}
+                      )} */}
                     </Grid>
                   </div>
                 </Grid>
