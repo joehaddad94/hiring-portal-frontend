@@ -348,7 +348,7 @@ const HiringPortal = () => {
                 {/* )} */}
                 {bootcamp === "FSD" && (
                   <>
-                    <div
+                    {/* <div
                       style={{
                         width: !isSmall ? "33%" : "100%",
                         flexBasis: !isSmall ? "33%" : "100%",
@@ -377,13 +377,13 @@ const HiringPortal = () => {
                           />
                         )}
                       />
-                    </div>
+                    </div> */}
                     <div
                       style={{
-                        width: !isSmall ? "33%" : "100%",
-                        flexBasis: !isSmall ? "33%" : "100%",
+                        width: !isSmall ? "50%" : "100%",
+                        flexBasis: !isSmall ? "50%" : "100%",
                         marginTop: "20px",
-                        padding: !isSmall ? "0 0 0 10px" : "5px 0",
+                        // padding: !isSmall ? "0 0 0 10px" : "5px 0",
                       }}
                     >
                       <Autocomplete
@@ -411,7 +411,8 @@ const HiringPortal = () => {
                     </div>
                     <div
                       style={{
-                        width: !isSmall ? "33%" : "100%",
+                        width: !isSmall ? "50%" : "100%",
+                        flexBasis: !isSmall ? "50%" : "100%",
                         flex: 1,
                         marginTop: "20px",
                         padding: !isSmall ? "0 0 0 10px" : "5px 0",
