@@ -16,6 +16,21 @@ const FSW_LANGUAGES = [
   "MongoDB",
   "Express",
   "Django",
+  "Arduino",
+  "Bun",
+  "Django",
+  "PostgreSQL",
+  "ElysiaJS",
+  "Firebase",
+  "Hardhat",
+  "Hono",
+  "LangChain",
+  "Mongoose",
+  "Mozilla DeepSpeech",
+  "Socket.io",
+  "Solidity",
+  "Tailwind CSS",
+  "Vue.js",
 ];
 const FSD_LANGUAGES = ["DAX", "Python", "SQL"];
 const UIX_LANGUAGES = [];
