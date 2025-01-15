@@ -30,6 +30,7 @@ const FSW_LANGUAGES = [
   "Solidity",
   "Tailwind CSS",
   "Vue.js",
+  "Prisma",
 ];
 const FSD_LANGUAGES = ["DAX", "Python", "SQL"];
 const UIX_LANGUAGES = [];
