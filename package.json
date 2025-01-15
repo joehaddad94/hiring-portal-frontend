@@ -19,7 +19,6 @@
     "lodash.isequal": "^4.5.0",
     "mixpanel-browser": "^2.45.0",
     "mui-modal-provider": "^2.0.0",
-    "node-sass": "^9.0.0",
     "qs": "^6.11.0",
     "react": "^17.0.2",
     "react-dom": "^17.0.2",
