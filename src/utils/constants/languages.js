@@ -18,7 +18,6 @@ const FSW_LANGUAGES = [
   "Django",
   "Arduino",
   "Bun",
-  "Django",
   "PostgreSQL",
   "ElysiaJS",
   "Firebase",
