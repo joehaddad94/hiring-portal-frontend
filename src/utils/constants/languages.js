@@ -7,6 +7,7 @@ const FSW_LANGUAGES = [
   "Docker",
   "Electron.js",
   "ElysiaJS",
+  "ESP32",
   "Express",
   "Firebase",
   "Flutter",

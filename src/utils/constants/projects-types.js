@@ -4,6 +4,7 @@ const FSW_PROJECT_TYPES = [
   "IoT System",
   "Desktop App",
   "AI-Powered App",
+  "AI Agent",
 ];
 const FSD_PROJECT_TYPES = ["Descriptive Analysis", "Predictive Analysis"];
 const UIX_PROJECT_TYPES = [
