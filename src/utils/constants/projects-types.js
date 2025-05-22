@@ -1,4 +1,4 @@
-const FSW_PROJECT_TYPES = [
+const FSE_PROJECT_TYPES = [
   "Website",
   "Mobile App",
   "IoT System",
@@ -15,7 +15,7 @@ const UIX_PROJECT_TYPES = [
 ];
 
 const project_types = {
-  FSW: FSW_PROJECT_TYPES,
+  FSE: FSE_PROJECT_TYPES,
   FSD: FSD_PROJECT_TYPES,
   UIX: UIX_PROJECT_TYPES,
 };

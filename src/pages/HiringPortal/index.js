@@ -92,7 +92,7 @@ const HiringPortal = () => {
 
   const bootcampColor = useMemo(() => {
     switch (bootcamp) {
-      case "FSW":
+      case "FSE":
         return palette.primary.main;
       case "FSD":
         return palette.fsd.main;
@@ -106,10 +106,10 @@ const HiringPortal = () => {
   const getLookingForQuestions = (bootcamp) => {
     const lookingForQuestions = [];
 
-    if (bootcamp !== "FSW") {
+    if (bootcamp !== "FSE") {
       lookingForQuestions.push({
-        question: `<span>Are you looking for a <span style="color:${palette.primary.main}">Full Stack Developer? </span></span>`,
-        link: "FSW",
+        question: `<span>Are you looking for a <span style="color:${palette.primary.main}">Software Engineer? </span></span>`,
+        link: "FSE",
       });
     }
     if (bootcamp !== "FSD") {

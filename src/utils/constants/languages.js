@@ -1,4 +1,4 @@
-const FSW_LANGUAGES = [
+const FSE_LANGUAGES = [
   "Angular",
   "Arduino",
   "Bun",
@@ -38,7 +38,7 @@ const FSD_LANGUAGES = ["DAX", "Python", "SQL"];
 const UIX_LANGUAGES = [];
 
 const languages = {
-  FSW: FSW_LANGUAGES,
+  FSE: FSE_LANGUAGES,
   FSD: FSD_LANGUAGES,
   UIX: UIX_LANGUAGES,
 };

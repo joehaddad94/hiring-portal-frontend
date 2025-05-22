@@ -85,7 +85,7 @@ const HiringCard = ({
   };
   const bootcampColor = useMemo(() => {
     switch (bootcamp) {
-      case "FSW":
+      case "FSE":
         return "primary";
       case "FSD":
         return "fsd";
