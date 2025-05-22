@@ -8,13 +8,13 @@ import { useLocation, useHistory } from "react-router-dom";
 
 const getBootcamp = (queryParams, history, location) => {
   const bootcamp = queryParams.get("bootcamp");
-  if (!bootcamp || !["FSW", "UIX", "FSD"].includes(bootcamp)) {
-    queryParams.set("bootcamp", "FSW");
+  if (!bootcamp || !["FSE", "UIX", "FSD"].includes(bootcamp)) {
+    queryParams.set("bootcamp", "FSE");
     history.push({
       pathname: location.pathname,
       search: `?${queryParams.toString()}`,
     });
-    return "FSW";
+    return "FSE";
   }
   return bootcamp;
 };
@@ -48,7 +48,7 @@ const BootcampSelect = () => {
   const bootcampColor = useMemo(() => {
     const { palette } = theme;
     switch (bootcamp) {
-      case "FSW":
+      case "FSE":
         return palette.primary.main;
       case "FSD":
         return palette.fsd.main;
@@ -81,8 +81,8 @@ const BootcampSelect = () => {
           />
         )}
       >
-        <MenuItem sx={{ fontSize: "12px" }} value="FSW">
-          Full-Stack Web (FSW)
+        <MenuItem sx={{ fontSize: "12px" }} value="FSE">
+          Software Engineer (FSE)
         </MenuItem>
         <MenuItem sx={{ fontSize: "12px" }} value="FSD">
           Full-Stack Data (FSD)
