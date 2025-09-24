@@ -84,9 +84,9 @@ const BootcampSelect = () => {
         <MenuItem sx={{ fontSize: "12px" }} value="FSE">
           Software Engineer (FSE)
         </MenuItem>
-        <MenuItem sx={{ fontSize: "12px" }} value="FSD">
+        {/* <MenuItem sx={{ fontSize: "12px" }} value="FSD">
           Full-Stack Data (FSD)
-        </MenuItem>
+        </MenuItem> */}
         <MenuItem sx={{ fontSize: "12px" }} value="UIX">
           UI/UX (UIX)
         </MenuItem>
