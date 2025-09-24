@@ -1,7 +1,10 @@
 const FSE_LANGUAGES = [
   "Angular",
   "Arduino",
+  "ASP.NET Core",
   "Bun",
+  "Blockchain",
+  "C++",
   "CI/CD",
   "Django",
   "Docker",
@@ -9,6 +12,7 @@ const FSE_LANGUAGES = [
   "ElysiaJS",
   "ESP32",
   "Express",
+  "FastAPI",
   "Firebase",
   "Flutter",
   "Github Actions",
@@ -21,6 +25,7 @@ const FSE_LANGUAGES = [
   "MongoDB",
   "Mongoose",
   "Mozilla DeepSpeech",
+  "MLFlow",
   "MySQL",
   "Next.js",
   "Node.js",
@@ -30,8 +35,10 @@ const FSE_LANGUAGES = [
   "React.js",
   "Socket.io",
   "Solidity",
+  "Supabase",
   "Tailwind CSS",
   "TensorFlow",
+  "TensorFlow.js",
   "Vue.js",
 ];
 const FSD_LANGUAGES = ["DAX", "Python", "SQL"];

@@ -1,17 +1,18 @@
 const FSE_PROJECT_TYPES = [
-  "Website",
-  "Mobile App",
-  "IoT System",
-  "Desktop App",
-  "AI-Powered App",
   "AI Agent",
+  "AI-Powered App",
+  "Desktop App",
+  "IoT System",
+  "Machine Learning",
+  "Mobile App",
+  "Website",
 ];
 const FSD_PROJECT_TYPES = ["Descriptive Analysis", "Predictive Analysis"];
 const UIX_PROJECT_TYPES = [
-  "Website",
-  "Mobile App",
   "AI-Powered App",
+  "Mobile App",
   "VR-Powered App",
+  "Website",
 ];
 
 const project_types = {
