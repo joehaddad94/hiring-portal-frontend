@@ -112,12 +112,12 @@ const HiringPortal = () => {
         link: "FSE",
       });
     }
-    if (bootcamp !== "FSD") {
-      lookingForQuestions.push({
-        question: `<span>Are you looking for a <span style="color:${palette.fsd.main}">Data Engineer? </span></span>`,
-        link: "FSD",
-      });
-    }
+    // if (bootcamp !== "FSD") {
+    //   lookingForQuestions.push({
+    //     question: `<span>Are you looking for a <span style="color:${palette.fsd.main}">Data Engineer? </span></span>`,
+    //     link: "FSD",
+    //   });
+    // }
     if (bootcamp !== "UIX") {
       lookingForQuestions.push({
         question: `<span>Are you looking for a <span style="color:${palette.uix.main}">UIX Designer? </span></span>`,
