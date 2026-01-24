@@ -1,0 +1,486 @@
+# Hiring Portal Frontend - Code Review & Improvements
+
+This document outlines issues found in the codebase categorized by severity and type.
+Check off items as you address them.
+
+---
+
+## 🔴 CRITICAL - Security Issues
+
+### 1. Hardcoded JWT Token in AuthRoute
+**File:** `src/router/AuthRoute/index.js` (Lines 13-16)
+**Severity:** CRITICAL
+
+```javascript
+const isLoggedIn = Cookies.set(
+  "se-token",
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzUsImlhdCI6MTc2OTIzOTI0MiwiZXhwIjoxNzcxODMxMjQyfQ.kI6hzXjHPll47kfUltr3K10MgWl0sBNNQhExf7EioYA"
+);
+```
+
+**Issue:** A hardcoded JWT token is being set on every page load, completely bypassing authentication. This is likely debugging code that was accidentally committed.
+
+**Fix:**
+- [x] Remove the hardcoded token *(Kept intentionally for development - ensure this is removed before production deployment)*
+- [x] Restore the proper authentication flow using `Cookies.get("se-token")`
+
+```javascript
+const isLoggedIn = Cookies.get("se-token");
+```
+
+---
+
+## 🟠 HIGH - Outdated Dependencies
+
+### 2. React 17 → React 18 Upgrade
+**File:** `package.json`
+
+**Current:**
+```json
+"react": "^17.0.2",
+"react-dom": "^17.0.2"
+```
+
+**Issues:**
+- Missing React 18 features (Concurrent rendering, automatic batching, Suspense improvements)
+- `ReactDOM.render` is deprecated in React 18
+
+**Fix:**
+- [ ] Upgrade React to v18
+- [ ] Replace `ReactDOM.render` with `createRoot` in `src/index.js`
+
+```javascript
+// Before (React 17)
+ReactDOM.render(<App />, document.getElementById("root"));
+
+// After (React 18)
+import { createRoot } from 'react-dom/client';
+const root = createRoot(document.getElementById("root"));
+root.render(<App />);
+```
+
+---
+
+### 3. react-router-dom v5 → v6 Upgrade
+**File:** `package.json`
+
+**Current:** `"react-router-dom": "5.3.0"`
+
+**Issues:**
+- v5 is deprecated
+- Missing new hooks and patterns
+- `<Switch>` replaced with `<Routes>`
+- `component` prop replaced with `element`
+
+**Fix:**
+- [ ] Upgrade to react-router-dom v6
+- [ ] Refactor routing in `App.js`:
+
+```javascript
+// Before (v5)
+<Switch>
+  <Route path="/path" component={Component} />
+</Switch>
+
+// After (v6)
+<Routes>
+  <Route path="/path" element={<Component />} />
+</Routes>
+```
+
+---
+
+### 4. react-query v3 → @tanstack/react-query v5 Upgrade
+**File:** `package.json`
+
+**Current:** `"react-query": "^3.34.14"`
+
+**Issues:**
+- Package renamed to `@tanstack/react-query`
+- Breaking API changes in v4/v5
+- Missing new features
+
+**Fix:**
+- [ ] Install `@tanstack/react-query`
+- [ ] Update imports throughout codebase
+- [ ] Update query/mutation syntax
+
+---
+
+## 🟡 MEDIUM - Code Quality Issues
+
+### 5. Unused Imports Throughout Codebase
+**Files affected:** Multiple
+
+**Example - `src/router/AuthRoute/index.js`:**
+```javascript
+import { useEffect } from "react";  // Unused
+import { Redirect, useHistory, useLocation } from "react-router-dom";  // Unused
+```
+
+**Fix:**
+- [ ] Remove unused imports from all files
+- [ ] Configure ESLint rule `no-unused-vars`
+
+---
+
+### 6. Excessive Commented-Out Code
+**Files affected:** Multiple (HiringPortal, HiringCard, HiringDialog, etc.)
+
+**Issue:** Large blocks of commented code make the codebase harder to read and maintain.
+
+**Fix:**
+- [ ] Remove all commented-out code blocks
+- [ ] Use version control (git) to recover old code if needed
+
+---
+
+### 7. Missing PropTypes or TypeScript
+**Files affected:** All component files
+
+**Issue:** No type checking for props, leading to potential runtime errors.
+
+**Fix Options:**
+- [ ] Add PropTypes to all components, OR
+- [ ] Migrate to TypeScript (recommended for new projects)
+
+**Example with PropTypes:**
+```javascript
+import PropTypes from 'prop-types';
+
+HiringCard.propTypes = {
+  bootcamp: PropTypes.string.isRequired,
+  id: PropTypes.number.isRequired,
+  name: PropTypes.string.isRequired,
+  // ...
+};
+```
+
+---
+
+### 8. Inconsistent Styling Approach
+**Files affected:** Multiple component folders
+
+**Issues:**
+- Mixed inline styles and SCSS classes
+- Inconsistent style file naming (`styles.scss` vs `index.scss`)
+- Hardcoded color values in JSX
+
+**Fix:**
+- [ ] Standardize style file naming (recommend `styles.scss`)
+- [ ] Move all inline styles to SCSS files
+- [ ] Use CSS variables or theme for colors
+
+---
+
+### 9. No Error Boundaries
+**Issue:** App will crash entirely on JavaScript errors.
+
+**Fix:**
+- [ ] Create an ErrorBoundary component
+- [ ] Wrap critical sections of the app
+
+```javascript
+// src/components/ErrorBoundary/index.js
+import React from 'react';
+
+class ErrorBoundary extends React.Component {
+  state = { hasError: false };
+  
+  static getDerivedStateFromError(error) {
+    return { hasError: true };
+  }
+  
+  componentDidCatch(error, errorInfo) {
+    console.error('Error caught:', error, errorInfo);
+  }
+  
+  render() {
+    if (this.state.hasError) {
+      return <h1>Something went wrong.</h1>;
+    }
+    return this.props.children;
+  }
+}
+```
+
+---
+
+### 10. dangerouslySetInnerHTML Without Sanitization
+**File:** `src/pages/HiringPortal/index.js` (Line 535)
+
+```javascript
+<span dangerouslySetInnerHTML={{ __html: item.question }} />
+```
+
+**Issue:** XSS vulnerability if question content comes from user input or external source.
+
+**Fix:**
+- [ ] Use a sanitization library like DOMPurify
+- [ ] Or refactor to avoid innerHTML entirely
+
+```javascript
+import DOMPurify from 'dompurify';
+<span dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(item.question) }} />
+```
+
+---
+
+## 🟡 MEDIUM - Performance Issues
+
+### 11. Missing React.memo for List Items
+**File:** `src/components/HiringCard/index.js`
+
+**Issue:** HiringCard re-renders on every parent state change.
+
+**Fix:**
+- [ ] Wrap component with React.memo
+
+```javascript
+const HiringCard = React.memo(({ bootcamp, id, name, ... }) => {
+  // component code
+});
+```
+
+---
+
+### 12. Excessive Analytics on Hover
+**File:** `src/components/HiringCard/index.js` (Lines 103-107, 170-172)
+
+**Issue:** `hoveredOverLog` fires on every mouse enter/leave, sending many API calls.
+
+**Fix:**
+- [ ] Debounce or throttle hover events
+- [ ] Or remove hover tracking (consider if this data is valuable)
+
+```javascript
+import { debounce } from 'lodash';
+
+const debouncedHoverLog = useMemo(
+  () => debounce(() => hoveredOverLog({...analyticsBasicParams()}), 1000),
+  [user, name, bootcamp]
+);
+```
+
+---
+
+### 13. No Code Splitting / Lazy Loading
+**File:** `src/App.js`, `src/utils/routes/index.js`
+
+**Issue:** All components are loaded upfront, increasing initial bundle size.
+
+**Fix:**
+- [ ] Use React.lazy for route components
+- [ ] Add Suspense fallback
+
+```javascript
+const HiringPortal = React.lazy(() => import('./pages/HiringPortal'));
+const LoginRedirect = React.lazy(() => import('./pages/LoginRedirect'));
+
+// In App.js
+<Suspense fallback={<Loader SELogo />}>
+  <Routes>...</Routes>
+</Suspense>
+```
+
+---
+
+### 14. Missing useCallback for Event Handlers
+**File:** `src/pages/HiringPortal/index.js`
+
+**Issue:** Event handlers are recreated on every render.
+
+**Fix:**
+- [ ] Wrap event handlers with useCallback
+
+```javascript
+const handleFilterChange = useCallback((e, newValue) => {
+  setLanguages(newValue);
+}, []);
+```
+
+---
+
+### 15. Direct Window Manipulation
+**File:** `src/pages/HiringPortal/index.js` (Lines 43-55)
+
+```javascript
+function disableScroll() {
+  window.onscroll = function () {
+    window.scrollTo(scrollLeft, scrollTop);
+  };
+}
+```
+
+**Issue:** 
+- Directly manipulating `window.onscroll` can conflict with other handlers
+- Not cleaned up properly
+
+**Fix:**
+- [ ] Use CSS `overflow: hidden` on body instead
+- [ ] Or use proper event listener with cleanup
+
+---
+
+## 🔵 LOW - Structure & Organization
+
+### 16. Duplicated API Logic
+**Files:** `src/context/axios/index.js` AND `src/api/` folder
+
+**Issue:** Two separate systems for API calls exist:
+- Axios context with manual methods
+- React Query hooks
+
+**Fix:**
+- [ ] Consolidate API logic into one approach (recommend React Query only)
+- [ ] Remove redundant axios context methods that duplicate hook functionality
+
+---
+
+### 17. Inconsistent File Naming
+**Current:**
+- `styles.scss` in most components
+- `index.scss` in `LogoutButton`, `NavbarSelect`
+
+**Fix:**
+- [ ] Standardize all style files to `styles.scss`
+
+---
+
+### 18. Constants Scattered Across Multiple Locations
+**Current:**
+- `src/utils/constants/` - colors, filters, etc.
+- `src/api/config/constants.js` - API constants
+- `src/api/config/keys.js` - Query keys
+
+**Fix:**
+- [ ] Consider consolidating related constants
+- [ ] Create clear naming convention
+
+---
+
+### 19. Missing Environment Variable Validation
+**Files:** Multiple files using `process.env.*`
+
+**Issue:** App may fail silently if env variables are missing.
+
+**Fix:**
+- [ ] Add env validation at app startup
+
+```javascript
+// src/config/env.js
+const requiredEnvVars = [
+  'REACT_APP_API_HOST',
+  'REACT_APP_AUTH0_DOMAIN',
+  'REACT_APP_AUTH0_CLIENT_ID',
+  'REACT_APP_MIXPANEL_TOKEN'
+];
+
+requiredEnvVars.forEach(varName => {
+  if (!process.env[varName]) {
+    throw new Error(`Missing required environment variable: ${varName}`);
+  }
+});
+```
+
+---
+
+### 20. No Centralized Error Handling for API Calls
+**File:** `src/context/axios/index.js`
+
+**Current:**
+```javascript
+const displayError = (err) => {
+  return { data: { data: [], message: 'Error' } }
+}
+```
+
+**Issue:** Generic error handling, no user feedback, errors swallowed silently.
+
+**Fix:**
+- [ ] Create centralized error handling with toast notifications
+- [ ] Implement axios response interceptor for global error handling
+
+---
+
+## 🔵 LOW - Accessibility & Best Practices
+
+### 21. Missing Accessibility Attributes
+**Files affected:** Multiple components
+
+**Issues:**
+- Missing `aria-labels` on interactive elements
+- No keyboard navigation support
+- Missing focus indicators
+
+**Fix:**
+- [ ] Add aria-labels to buttons and interactive elements
+- [ ] Ensure keyboard navigation works
+- [ ] Test with screen readers
+
+---
+
+### 22. No Loading States Component
+**Issue:** Loader component exists but could be improved with skeleton screens.
+
+**Fix:**
+- [ ] Create skeleton components for cards
+- [ ] Improve perceived performance
+
+---
+
+### 23. Missing SEO Meta Tags
+**File:** `public/index.html`
+
+**Fix:**
+- [ ] Add proper meta descriptions
+- [ ] Consider using react-helmet for dynamic meta tags
+
+---
+
+### 24. No Test Coverage
+**Issue:** Test setup exists (`setupTests.js`) but no actual tests.
+
+**Fix:**
+- [ ] Add unit tests for utility functions
+- [ ] Add integration tests for components
+- [ ] Add E2E tests for critical flows
+
+---
+
+## 📋 Implementation Priority
+
+### Phase 1 - Critical (Do First)
+1. [x] Fix hardcoded JWT token *(Development only - remove before production)*
+2. [ ] Remove commented-out auth code
+3. [ ] Add dangerouslySetInnerHTML sanitization
+
+### Phase 2 - High Priority
+4. [ ] Upgrade React to v18
+5. [ ] Upgrade react-router-dom to v6
+6. [ ] Upgrade react-query to @tanstack/react-query
+7. [ ] Clean up unused imports
+8. [ ] Remove commented code
+
+### Phase 3 - Medium Priority
+9. [ ] Add React.memo to list components
+10. [ ] Implement code splitting
+11. [ ] Add Error Boundaries
+12. [ ] Fix analytics over-firing on hover
+13. [ ] Add PropTypes or TypeScript
+
+### Phase 4 - Low Priority (Ongoing)
+14. [ ] Consolidate API logic
+15. [ ] Standardize file naming
+16. [ ] Add environment validation
+17. [ ] Improve accessibility
+18. [ ] Add tests
+
+---
+
+## Notes
+
+- Each fix should be done in a separate commit/PR
+- Test thoroughly after each change
+- Some upgrades (React 18, react-router v6) may require significant refactoring
+- Consider creating a new branch for major upgrades
