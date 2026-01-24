@@ -14,7 +14,6 @@ import {
   interviewBooked,
   videoPlayed,
   viewCVLog,
-  liveProjectPressed,
 } from "../../logger/analyticsTracking";
 import { hooks } from "../../api";
 import CustomButton from "../ui-components/CustomButton";
@@ -48,12 +47,6 @@ const HiringDialog = ({
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
-
-  // const handleClickPDF = () => {
-  //     const modal =  showModal(PDFDialog, {name, pdf, onCancel: () => {
-  //             modal.hide();
-  //         }, })
-  // }
 
   return (
     <Dialog {...props} className={"card-modal-dialog"}>
@@ -130,16 +123,7 @@ const HiringDialog = ({
                           Book Interview
                         </CustomButton>
                       </Grid>
-                      <Grid
-                        item
-                        xs={12}
-                        // sm={bootcamp === "FSD" ? 6 : 12}
-                        // md={bootcamp === "FSD" ? 6 : 12}
-                        // lg={bootcamp === "FSD" ? 6 : 12}
-                        sm={12}
-                        md={12}
-                        lg={12}
-                      >
+                      <Grid item xs={12} sm={12} md={12} lg={12}>
                         <SEButton
                           variant={"contained"}
                           color="secondary"
@@ -160,27 +144,6 @@ const HiringDialog = ({
                             : "View Github"}
                         </SEButton>
                       </Grid>
-                      {/* {bootcamp === "FSD" && (
-                        <Grid item xs={12} sm={6} md={6} lg={6}>
-                          <SEButton
-                            variant={"contained"}
-                            color="secondary"
-                            sx={{
-                              backgroundColor: SE_GREY,
-                              color: "white",
-                            }}
-                            fullWidth
-                            href={projectURL}
-                            target="_blank"
-                            onClick={() =>
-                              liveProjectPressed({ ...analyticsBasicParams() })
-                            }
-                            disableElevation
-                          >
-                            Live Project
-                          </SEButton>
-                        </Grid>
-                      )} */}
                     </Grid>
                   </div>
                 </Grid>

@@ -1,9 +1,8 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import { styled, useTheme } from "@mui/styles";
 import {
   Autocomplete,
   Checkbox,
-  Divider,
   Grid,
   TextField,
   Typography,
@@ -11,18 +10,15 @@ import {
   Stack,
 } from "@mui/material";
 import HiringCard from "../../components/HiringCard";
-import UIXHiringCard from "../../components/UIXCard";
 
 import bootcamps_languages from "../../utils/constants/languages";
 import bootcamps_project_types from "../../utils/constants/projects-types";
 import fsd_filters from "../../utils/constants/fsd_filters";
 import "./styles.scss";
 import { useLocation } from "react-router-dom";
-import Partners from "../../assets/partners/SEF_sponsors apr 2023.png";
 import { hooks } from "../../api";
 import Loader from "../../components/Loader";
 import { portalAccessed, searchLog } from "../../logger/analyticsTracking";
-import { useMemo } from "react";
 import portalData from "./portal-data";
 import CustomButton from "../../components/ui-components/CustomButton";
 import "./border.scss";
@@ -241,7 +237,6 @@ const HiringPortal = () => {
               <span style={{ marginRight: "7px" }}>//</span>{" "}
               {portalData[bootcamp]?.below_title}
             </Typography>
-            {/* {bootcamp !== "UIX" && ( */}
             <div className="filters-wrapper">
               <Stack
                 my={2}
@@ -258,7 +253,6 @@ const HiringPortal = () => {
                 >
                   Filter By
                 </Typography>
-                {/* {bootcamp !== "UIX" && ( */}
                 <Typography
                   onClick={() => reset()}
                   fontWeight={800}
@@ -269,14 +263,12 @@ const HiringPortal = () => {
                 >
                   reset all
                 </Typography>
-                {/* )} */}
               </Stack>
               <div
                 className={`filter-by-container ${
                   bootcamp === "UIX" ? "column" : ""
                 }`}
               >
-                {/* {bootcamp !== "UIX" && ( */}
                 <>
                   <div
                     style={{
@@ -345,45 +337,13 @@ const HiringPortal = () => {
                     </div>
                   )}
                 </>
-                {/* )} */}
                 {bootcamp === "FSD" && (
                   <>
-                    {/* <div
-                      style={{
-                        width: !isSmall ? "33%" : "100%",
-                        flexBasis: !isSmall ? "33%" : "100%",
-                        marginTop: "20px",
-                      }}
-                    >
-                      <Autocomplete
-                        multiple
-                        size="small"
-                        value={cloudPlatforms}
-                        onChange={(e, newValue) => {
-                          setCloudPlatforms(newValue);
-                        }}
-                        options={fsd_filters["Cloud Platforms"]}
-                        filterSelectedOptions
-                        sx={{
-                          fontSize: isSM ? 11 : 16,
-                          zIndex: "10000000000",
-                        }}
-                        renderInput={(params) => (
-                          <CustomTextField
-                            {...params}
-                            id={"Cloud_Platforms"}
-                            variant={"filled"}
-                            label="Cloud Platforms"
-                          />
-                        )}
-                      />
-                    </div> */}
                     <div
                       style={{
                         width: !isSmall ? "50%" : "100%",
                         flexBasis: !isSmall ? "50%" : "100%",
                         marginTop: "20px",
-                        // padding: !isSmall ? "0 0 0 10px" : "5px 0",
                       }}
                     >
                       <Autocomplete
@@ -426,9 +386,6 @@ const HiringPortal = () => {
                           setDatabaseTech(newValue);
                         }}
                         options={fsd_filters["Database Technologies"]}
-                        // getOptionLabel={(option) => option.name}
-                        // groupBy={(option) => option.category}
-
                         filterSelectedOptions
                         sx={{
                           fontSize: isSM ? 11 : 16,
@@ -521,7 +478,6 @@ const HiringPortal = () => {
                 </CustomButton>
               </Stack>
             </div>
-            {/* )} */}
             <Grid item xs={12} my={1} mt={4}>
               <Typography
                 sx={{ fontWeight: "400" }}
@@ -622,41 +578,6 @@ const HiringPortal = () => {
             </>
           )}
         </Grid>
-        {/* <Grid container spacing={3} mt={5}>
-          <Grid item xs={12}>
-            <Typography sx={{fontWeight: '900'}} variant={isSmall ? "h5" : "h3"} textAlign={"center"}>
-              Our Funding Partners
-            </Typography>
-          </Grid>
-          <Grid item xs={12}>
-            <Typography sx={{fontWeight: '400'}} variant={isSmall ? "body1" : "h6"} textAlign={"center"}>
-              SE Factory partners have been critical to the success, growth, and
-              expansion of our programs.
-            </Typography>
-          </Grid>
-          <Grid item xs={12}>
-            <Divider style={{ height: "2px" }} />
-          </Grid>
-          <Grid item xs={12} sm={12} md={5} lg={5}>
-            <div
-              style={{
-                display: "flex",
-                height: "100%",
-              }}
-            >
-              <img
-                className="partners-picture"
-                style={{
-                  width: "250%",
-                  margin: "auto",
-                  mixBlendMode: "multiply",
-                }}
-                src={Partners}
-                alt={"partners"}
-              />
-            </div>
-          </Grid>
-        </Grid> */}
       </div>
     </div>
   );

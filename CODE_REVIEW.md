@@ -119,7 +119,7 @@ import { Redirect, useHistory, useLocation } from "react-router-dom";  // Unused
 ```
 
 **Fix:**
-- [ ] Remove unused imports from all files
+- [x] Remove unused imports from all files
 - [ ] Configure ESLint rule `no-unused-vars`
 
 ---
@@ -130,8 +130,8 @@ import { Redirect, useHistory, useLocation } from "react-router-dom";  // Unused
 **Issue:** Large blocks of commented code make the codebase harder to read and maintain.
 
 **Fix:**
-- [ ] Remove all commented-out code blocks
-- [ ] Use version control (git) to recover old code if needed
+- [x] Remove all commented-out code blocks
+- [x] Use version control (git) to recover old code if needed
 
 ---
 
@@ -459,8 +459,8 @@ const displayError = (err) => {
 4. [x] Upgrade React to v18
 5. [x] Upgrade react-router-dom to v6
 6. [ ] Upgrade react-query to @tanstack/react-query
-7. [ ] Clean up unused imports
-8. [ ] Remove commented code
+7. [x] Clean up unused imports
+8. [x] Remove commented code
 
 ### Phase 3 - Medium Priority
 9. [ ] Add React.memo to list components

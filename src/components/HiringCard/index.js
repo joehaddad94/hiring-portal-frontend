@@ -23,7 +23,6 @@ import {
   hoveredOverLog,
   interviewBooked,
   projectPressed,
-  liveProjectPressed,
 } from "../../logger/analyticsTracking";
 import { hooks, useMutation } from "../../api";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
@@ -200,12 +199,8 @@ const HiringCard = ({
           />
         )}
       </div>
-      <div
-        // className={`hiring-card-container hiring-card-container-${bootcamp.toLowerCase()}`}
-        className={"hiring-card-container hiring-card-container"}
-      >
+      <div className={"hiring-card-container hiring-card-container"}>
         <div
-          // className={`hiring-card-image-container hiring-card-image-container-${bootcamp.toLowerCase()}`}
           className={"hiring-card-image-container hiring-card-image-container"}
           style={{ backgroundImage: `url("${coverImage}")` }}
         />
@@ -313,15 +308,7 @@ const HiringCard = ({
                 </SEButton>
               </Grid>
 
-              <Grid
-                item
-                xs={12}
-                sm={12}
-                // md={bootcamp === "FSD" ? 6 : 12}
-                // lg={bootcamp === "FSD" ? 6 : 12}
-                md={12}
-                lg={12}
-              >
+              <Grid item xs={12} sm={12} md={12} lg={12}>
                 <SEButton
                   variant={"contained"}
                   color={"secondary"}
@@ -339,28 +326,6 @@ const HiringCard = ({
                   {bootcamp === "UIX" ? "View Project" : "View Github"}
                 </SEButton>
               </Grid>
-              {/* {bootcamp === "FSD" && (
-                <Grid item xs={12} sm={12} md={6} lg={6}>
-                  <SEButton
-                    variant={"contained"}
-                    color={"secondary"}
-                    disableElevation
-                    sx={{
-                      height: "40px",
-                      backgroundColor: SE_GREY,
-                      color: "white",
-                    }}
-                    onClick={() =>
-                      liveProjectPressed({ ...analyticsBasicParams() })
-                    }
-                    fullWidth
-                    href={projectURL}
-                    target="_blank"
-                  >
-                    Live Project
-                  </SEButton>
-                </Grid>
-              )} */}
             </Grid>
           </>
         </div>
