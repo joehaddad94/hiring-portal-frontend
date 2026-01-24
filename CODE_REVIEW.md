@@ -177,8 +177,8 @@ HiringCard.propTypes = {
 **Issue:** App will crash entirely on JavaScript errors.
 
 **Fix:**
-- [ ] Create an ErrorBoundary component
-- [ ] Wrap critical sections of the app
+- [x] Create an ErrorBoundary component
+- [x] Wrap critical sections of the app
 
 ```javascript
 // src/components/ErrorBoundary/index.js
@@ -465,7 +465,7 @@ const displayError = (err) => {
 ### Phase 3 - Medium Priority
 9. [ ] Add React.memo to list components
 10. [ ] Implement code splitting
-11. [ ] Add Error Boundaries
+11. [x] Add Error Boundaries
 12. [ ] Fix analytics over-firing on hover
 13. [ ] Add PropTypes or TypeScript
 

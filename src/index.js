@@ -12,6 +12,7 @@ import mixpanel from "mixpanel-browser";
 import { CssBaseline } from "@mui/material";
 import AxiosProvider from "./context/axios";
 import { queryClient, QueryClientProvider, ReactQueryDevtools } from "./api";
+import ErrorBoundary from "./components/ErrorBoundary";
 
 const Theme = createTheme({
   palette: {
@@ -46,9 +47,11 @@ root.render(
           )}
           <ThemeProvider theme={Theme}>
             <CssBaseline />
-            <ModalProvider>
-              <App />
-            </ModalProvider>
+            <ErrorBoundary>
+              <ModalProvider>
+                <App />
+              </ModalProvider>
+            </ErrorBoundary>
           </ThemeProvider>
         </QueryClientProvider>
       </AxiosProvider>
