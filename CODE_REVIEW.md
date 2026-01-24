@@ -46,8 +46,8 @@ const isLoggedIn = Cookies.get("se-token");
 - `ReactDOM.render` is deprecated in React 18
 
 **Fix:**
-- [ ] Upgrade React to v18
-- [ ] Replace `ReactDOM.render` with `createRoot` in `src/index.js`
+- [x] Upgrade React to v18
+- [x] Replace `ReactDOM.render` with `createRoot` in `src/index.js`
 
 ```javascript
 // Before (React 17)
@@ -456,7 +456,7 @@ const displayError = (err) => {
 3. [ ] Add dangerouslySetInnerHTML sanitization
 
 ### Phase 2 - High Priority
-4. [ ] Upgrade React to v18
+4. [x] Upgrade React to v18
 5. [ ] Upgrade react-router-dom to v6
 6. [ ] Upgrade react-query to @tanstack/react-query
 7. [ ] Clean up unused imports

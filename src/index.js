@@ -1,5 +1,5 @@
 import React from "react";
-import ReactDOM from "react-dom";
+import { createRoot } from "react-dom/client";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import ModalProvider from "mui-modal-provider";
 import { BrowserRouter as Router } from "react-router-dom";
@@ -35,25 +35,25 @@ const Theme = createTheme({
 
 mixpanel.init(process.env.REACT_APP_MIXPANEL_TOKEN, { debug: process.env.REACT_APP_ENV === "development" });
 
-ReactDOM.render(
+const root = createRoot(document.getElementById("root"));
+root.render(
   <Router>
     <Auth0ProviderWithHistory>
       <AxiosProvider>
         <QueryClientProvider client={queryClient}>
-					{process.env.REACT_APP_ENV !== "production" && (
-						<ReactQueryDevtools initialIsOpen />
-					)}
-					<ThemeProvider theme={Theme}>
-						<CssBaseline />
-						<ModalProvider>
-							<App />
-						</ModalProvider>
-					</ThemeProvider>
+          {process.env.REACT_APP_ENV !== "production" && (
+            <ReactQueryDevtools initialIsOpen />
+          )}
+          <ThemeProvider theme={Theme}>
+            <CssBaseline />
+            <ModalProvider>
+              <App />
+            </ModalProvider>
+          </ThemeProvider>
         </QueryClientProvider>
       </AxiosProvider>
     </Auth0ProviderWithHistory>
-  </Router>,
-  document.getElementById("root")
+  </Router>
 );
 
 // If you want to start measuring performance in your app, pass a function
