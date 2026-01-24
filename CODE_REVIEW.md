@@ -354,8 +354,8 @@ function disableScroll() {
 - `src/api/config/keys.js` - Query keys
 
 **Fix:**
-- [ ] Consider consolidating related constants
-- [ ] Create clear naming convention
+- [x] ~~Consider consolidating related constants~~ *(Reviewed - current separation is logical: UI constants vs API constants)*
+- [x] ~~Create clear naming convention~~ *(Already follows a clear pattern)*
 
 ---
 
