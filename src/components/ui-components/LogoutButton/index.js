@@ -1,5 +1,5 @@
 import React from 'react'
-import './index.scss';
+import './styles.scss';
 import Cookies from 'js-cookie';
 import { useAuth0 } from "@auth0/auth0-react";
 

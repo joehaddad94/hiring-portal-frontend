@@ -167,9 +167,9 @@ HiringCard.propTypes = {
 - Hardcoded color values in JSX
 
 **Fix:**
-- [ ] Standardize style file naming (recommend `styles.scss`)
-- [ ] Move all inline styles to SCSS files
-- [ ] Use CSS variables or theme for colors
+- [x] Standardize style file naming (recommend `styles.scss`)
+- [ ] Move all inline styles to SCSS files *(Large refactor - skip for now)*
+- [ ] Use CSS variables or theme for colors *(Large refactor - skip for now)*
 
 ---
 
@@ -340,10 +340,10 @@ function disableScroll() {
 ### 17. Inconsistent File Naming
 **Current:**
 - `styles.scss` in most components
-- `index.scss` in `LogoutButton`, `NavbarSelect`
+- ~~`index.scss` in `LogoutButton`, `NavbarSelect`~~ *(Fixed)*
 
 **Fix:**
-- [ ] Standardize all style files to `styles.scss`
+- [x] Standardize all style files to `styles.scss`
 
 ---
 
@@ -471,7 +471,7 @@ const displayError = (err) => {
 
 ### Phase 4 - Low Priority (Ongoing)
 14. [ ] Consolidate API logic
-15. [ ] Standardize file naming
+15. [x] Standardize file naming
 16. [ ] Add environment validation
 17. [ ] Improve accessibility
 18. [ ] Add tests

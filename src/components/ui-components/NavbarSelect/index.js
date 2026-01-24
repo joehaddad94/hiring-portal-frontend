@@ -1,7 +1,7 @@
 import React, { useState, useCallback, useMemo } from "react";
 import MenuItem from "@mui/material/MenuItem";
 import Select from "@mui/material/Select";
-import "./index.scss";
+import "./styles.scss";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 import { useTheme } from "@emotion/react";
 import { useLocation, useNavigate } from "react-router-dom";
