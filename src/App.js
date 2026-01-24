@@ -1,48 +1,43 @@
 import React from "react";
-import { Route, Switch } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import { ROUTES_WITH_LAYOUT } from "./utils/routes";
 import AuthRoute from "./router/AuthRoute";
 import LoginRedirect from "./pages/LoginRedirect";
 
 const App = () => {
   return (
-    <Switch>
-      <Route exact path="/connect/:providerName" component={LoginRedirect} />
+    <Routes>
+      <Route path="/connect/:providerName" element={<LoginRedirect />} />
       {ROUTES_WITH_LAYOUT.map(
-        ({ layout: Layout, routes, basePath, exact }, index) => {
+        ({ layout: Layout, routes }, index) => {
           return (
-            <Route key={index} path={basePath} exact={exact}>
+            <Route key={index} path="/*" element={
               <Layout>
-                <Switch>
+                <Routes>
                   {routes.map(
-                    (
-                      { path, component, protectedRoute, exact: exactRoute },
-                      index
-                    ) => {
+                    ({ path, element: Element, protectedRoute }, index) => {
                       return protectedRoute ? (
-                        <AuthRoute
+                        <Route
                           key={`route-${index}-pro`}
                           path={path}
-                          exact={exactRoute}
-                          component={component}
+                          element={<AuthRoute><Element /></AuthRoute>}
                         />
                       ) : (
                         <Route
                           key={`route-${index}`}
                           path={path}
-                          exact={exactRoute}
-                          component={component}
+                          element={<Element />}
                         />
                       );
                     }
                   )}
-                </Switch>
+                </Routes>
               </Layout>
-            </Route>
+            } />
           );
         }
       )}
-    </Switch>
+    </Routes>
   );
 };
 

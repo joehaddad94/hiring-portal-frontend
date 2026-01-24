@@ -4,13 +4,13 @@ import Select from "@mui/material/Select";
 import "./index.scss";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 import { useTheme } from "@emotion/react";
-import { useLocation, useHistory } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
-const getBootcamp = (queryParams, history, location) => {
+const getBootcamp = (queryParams, navigate, location) => {
   const bootcamp = queryParams.get("bootcamp");
   if (!bootcamp || !["FSE", "UIX", "FSD"].includes(bootcamp)) {
     queryParams.set("bootcamp", "FSE");
-    history.push({
+    navigate({
       pathname: location.pathname,
       search: `?${queryParams.toString()}`,
     });
@@ -21,12 +21,12 @@ const getBootcamp = (queryParams, history, location) => {
 
 const BootcampSelect = () => {
   const location = useLocation();
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const queryParams = new URLSearchParams(location.search);
 
   const [bootcamp, setbootcamp] = useState(
-    getBootcamp(queryParams, history, location)
+    getBootcamp(queryParams, navigate, location)
   );
   const [open, setOpen] = useState(false);
   const theme = useTheme();
@@ -35,7 +35,7 @@ const BootcampSelect = () => {
     setbootcamp(event.target.value);
     queryParams.set("bootcamp", event.target.value);
     // Updating the URL with modified bootcamp query parameter
-    history.push({
+    navigate({
       pathname: location.pathname,
       search: `?${queryParams.toString()}`,
     });

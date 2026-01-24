@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useHistory, useLocation, useParams } from "react-router-dom";
+import { useNavigate, useLocation, useParams } from "react-router-dom";
 import Cookies from "js-cookie";
 import Loader from "../../components/Loader";
 import {queryClient} from "../../api";
@@ -14,7 +14,7 @@ const LoginRedirect = (props) => {
     const { logout } = useAuth0()
     const location = useLocation();
     const params = useParams();
-    const history = useHistory();
+    const navigate = useNavigate();
 
     useEffect(() => {
         // Successfully logged with the provider
@@ -32,7 +32,7 @@ const LoginRedirect = (props) => {
                 // Now saving the jwt to use it for future authenticated requests to Strapi
                 Cookies.set('se-token',  res.jwt)
                 queryClient.setQueryData(CURRENT_USER_KEY,res.user)
-                setTimeout(() => history.push('/'), 3000); // Redirect to homepage after 3 sec
+                setTimeout(() => navigate('/'), 3000); // Redirect to homepage after 3 sec
             })
             .catch(err => {
                 console.log(err);
@@ -40,7 +40,7 @@ const LoginRedirect = (props) => {
                 setTimeout(() => logout(), 4000); // Redirect to homepage after 3 sec
 
             });
-    }, [history, location.search, params.providerName]);
+    }, [navigate, location.search, params.providerName]);
 
     if(text){
        return (

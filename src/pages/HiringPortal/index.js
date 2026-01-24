@@ -65,14 +65,14 @@ const HiringPortal = () => {
   const [projectTypes, setProjectTypes] = useState([]);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
 
-  const [bootcamp, setBootcamp] = useState(queryParams.get("bootcamp"));
+  const [bootcamp, setBootcamp] = useState(queryParams.get("bootcamp") || "FSE");
 
   // fsd filters
   const [databaseTechnologies, setDatabaseTech] = useState([]);
   const [cloudPlatforms, setCloudPlatforms] = useState([]);
   const [dataVisualizationTools, setDataVisualization] = useState([]);
 
-  const [filters, setFilters] = useState({ bootcamp });
+  const [filters, setFilters] = useState({ bootcamp: bootcamp || "FSE" });
 
   const {
     data: students,
@@ -134,7 +134,7 @@ const HiringPortal = () => {
 
   useEffect(() => {
     const queryParams = new URLSearchParams(location.search);
-    setBootcamp(queryParams.get("bootcamp"));
+    setBootcamp(queryParams.get("bootcamp") || "FSE");
   }, [location]);
 
   const reset = () => {

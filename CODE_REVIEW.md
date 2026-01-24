@@ -73,8 +73,8 @@ root.render(<App />);
 - `component` prop replaced with `element`
 
 **Fix:**
-- [ ] Upgrade to react-router-dom v6
-- [ ] Refactor routing in `App.js`:
+- [x] Upgrade to react-router-dom v6
+- [x] Refactor routing in `App.js`:
 
 ```javascript
 // Before (v5)
@@ -457,7 +457,7 @@ const displayError = (err) => {
 
 ### Phase 2 - High Priority
 4. [x] Upgrade React to v18
-5. [ ] Upgrade react-router-dom to v6
+5. [x] Upgrade react-router-dom to v6
 6. [ ] Upgrade react-query to @tanstack/react-query
 7. [ ] Clean up unused imports
 8. [ ] Remove commented code
