@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo, useRef, ChangeEvent, SyntheticEvent } from "react";
+import React, { useEffect, useState, useMemo, useRef, useCallback, ChangeEvent, SyntheticEvent } from "react";
 import { styled, useTheme } from "@mui/styles";
 import {
   Autocomplete,
@@ -179,7 +179,7 @@ const HiringPortal: React.FC = () => {
     openOverlay === -1 ? enableScroll() : disableScroll();
   }, [openOverlay]);
 
-  const reset = (newBootcamp: Bootcamp): void => {
+  const reset = useCallback((newBootcamp: Bootcamp): void => {
     setLanguages([]);
     setProjectTypes([]);
     setFavoritesOnly(false);
@@ -191,7 +191,33 @@ const HiringPortal: React.FC = () => {
       favorite: false,
       bootcamp: newBootcamp,
     });
-  };
+  }, []);
+
+  // Memoized event handlers to prevent unnecessary re-renders
+  const handleProjectTypesChange = useCallback((e: SyntheticEvent, newValue: string[]) => {
+    setProjectTypes(newValue);
+  }, []);
+
+  const handleLanguagesChange = useCallback((e: SyntheticEvent, newValue: string[]) => {
+    setLanguages(newValue);
+  }, []);
+
+  const handleDataVisualizationChange = useCallback((e: SyntheticEvent, newValue: string[]) => {
+    setDataVisualization(newValue);
+  }, []);
+
+  const handleDatabaseTechChange = useCallback((e: SyntheticEvent, newValue: string[]) => {
+    setDatabaseTech(newValue);
+  }, []);
+
+  const handleFavoritesChange = useCallback((event: ChangeEvent<HTMLInputElement>) => {
+    setFavoritesOnly(event.target.checked);
+  }, []);
+
+  const handleCloseOverlay = useCallback(() => {
+    setOpenOverlay(-1);
+    setTransform({ x: 0, y: 0 });
+  }, []);
 
   // Handle bootcamp changes from URL
   useEffect(() => {
@@ -314,9 +340,7 @@ const HiringPortal: React.FC = () => {
                       multiple
                       size="small"
                       value={projectTypes}
-                      onChange={(e: SyntheticEvent, newValue: string[]) => {
-                        setProjectTypes(newValue);
-                      }}
+                      onChange={handleProjectTypesChange}
                       options={bootcamps_project_types[bootcamp]}
                       filterSelectedOptions
                       sx={{
@@ -346,9 +370,7 @@ const HiringPortal: React.FC = () => {
                         multiple
                         size="small"
                         value={languages}
-                        onChange={(e: SyntheticEvent, newValue: string[]) => {
-                          setLanguages(newValue);
-                        }}
+                        onChange={handleLanguagesChange}
                         options={bootcamps_languages[bootcamp]}
                         filterSelectedOptions
                         sx={{
@@ -384,9 +406,7 @@ const HiringPortal: React.FC = () => {
                         multiple
                         size="small"
                         value={dataVisualizationTools}
-                        onChange={(e: SyntheticEvent, newValue: string[]) => {
-                          setDataVisualization(newValue);
-                        }}
+                        onChange={handleDataVisualizationChange}
                         options={fsd_filters["Data Visualization"]}
                         filterSelectedOptions
                         sx={{
@@ -416,9 +436,7 @@ const HiringPortal: React.FC = () => {
                         multiple
                         size="small"
                         value={databaseTechnologies}
-                        onChange={(e: SyntheticEvent, newValue: string[]) => {
-                          setDatabaseTech(newValue);
-                        }}
+                        onChange={handleDatabaseTechChange}
                         options={fsd_filters["Database Technologies"]}
                         filterSelectedOptions
                         sx={{
@@ -456,9 +474,7 @@ const HiringPortal: React.FC = () => {
                       color="secondary"
                       size="small"
                       checked={favoritesOnly}
-                      onChange={(event: ChangeEvent<HTMLInputElement>) =>
-                        setFavoritesOnly(event.target.checked)
-                      }
+                      onChange={handleFavoritesChange}
                       inputProps={{ "aria-label": "controlled" }}
                     />
                     <Typography
@@ -552,10 +568,7 @@ const HiringPortal: React.FC = () => {
           </div>
         </div>
         <div
-          onClick={() => {
-            setOpenOverlay(-1);
-            setTransform({ x: 0, y: 0 });
-          }}
+          onClick={handleCloseOverlay}
           className={`card-overlay ${openOverlay !== -1 && "open"}`}
         />
 

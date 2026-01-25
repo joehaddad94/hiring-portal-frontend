@@ -286,15 +286,22 @@ const LoginRedirect = lazy(() => import("./pages/LoginRedirect"));
 ---
 
 ### 14. Missing useCallback for Event Handlers
-**File:** `src/pages/HiringPortal/index.js`
+**File:** `src/pages/HiringPortal/index.tsx`
 
 **Issue:** Event handlers are recreated on every render.
 
 **Fix:**
-- [ ] Wrap event handlers with useCallback
+- [x] Wrapped event handlers with useCallback:
+  - `reset` - resets all filters
+  - `handleProjectTypesChange` - project types filter
+  - `handleLanguagesChange` - languages filter
+  - `handleDataVisualizationChange` - data visualization filter
+  - `handleDatabaseTechChange` - database technologies filter
+  - `handleFavoritesChange` - favorites checkbox
+  - `handleCloseOverlay` - overlay close handler
 
-```javascript
-const handleFilterChange = useCallback((e, newValue) => {
+```typescript
+const handleLanguagesChange = useCallback((e: SyntheticEvent, newValue: string[]) => {
   setLanguages(newValue);
 }, []);
 ```
