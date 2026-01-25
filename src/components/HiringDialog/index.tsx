@@ -1,5 +1,5 @@
-import React from "react";
-import { Box, Dialog, Grid, Typography } from "@mui/material";
+import React, { SyntheticEvent } from "react";
+import { Box, Dialog, DialogProps, Grid, Typography } from "@mui/material";
 import YouTube from "react-youtube";
 import { SE_GREY } from "../../utils/constants/colors";
 import "./styles.scss";
@@ -17,8 +17,23 @@ import {
 } from "../../logger/analyticsTracking";
 import { hooks } from "../../api";
 import CustomButton from "../ui-components/CustomButton";
+import { Bootcamp } from "../../types";
 
-const HiringDialog = ({
+interface HiringDialogProps extends Omit<DialogProps, 'onClose'> {
+  calendly: string;
+  youtubeId: string;
+  name: string;
+  github: string;
+  pdf: string;
+  onCancel: () => void;
+  images?: string[];
+  projectURL?: string;
+  hiringStatus?: string;
+  bootcamp: Bootcamp;
+  behance?: string;
+}
+
+const HiringDialog: React.FC<HiringDialogProps> = ({
   calendly,
   youtubeId,
   name,
@@ -42,9 +57,9 @@ const HiringDialog = ({
     };
   };
 
-  const [value, setValue] = React.useState("1");
+  const [value, setValue] = React.useState<string>("1");
 
-  const handleChange = (event, newValue) => {
+  const handleChange = (event: SyntheticEvent, newValue: string): void => {
     setValue(newValue);
   };
 
@@ -85,10 +100,8 @@ const HiringDialog = ({
                 <Grid item xs={12}>
                   <YouTube
                     videoId={youtubeId && youtubeId?.split("/")[3]}
-                    height={320}
-                    width={"100%"}
+                    opts={{ height: '320', width: '100%' }}
                     onPlay={() => videoPlayed({ ...analyticsBasicParams() })}
-                    autoplay={0}
                   />
                 </Grid>
                 <Grid item xs={12}>
@@ -155,4 +168,5 @@ const HiringDialog = ({
     </Dialog>
   );
 };
+
 export default HiringDialog;

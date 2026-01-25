@@ -4,6 +4,8 @@ import React, {
   useMemo,
   useCallback,
   useEffect,
+  MouseEvent,
+  TouchEvent,
 } from "react";
 import {
   Grid,
@@ -12,6 +14,7 @@ import {
   useTheme,
   Avatar,
   Stack,
+  Theme,
 } from "@mui/material";
 import "./styles.scss";
 import { SE_GREY, SE_MID_GREY } from "../../utils/constants/colors";
@@ -31,17 +34,50 @@ import { useAxios } from "../../context/axios";
 import { MUTATION_KEYS } from "../../api/config/keys";
 import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
 import CustomButton from "../ui-components/CustomButton";
+import { Bootcamp, User, ProjectType } from "../../types";
 
-const includesFavorite = (favoriteBy, user, name) => {
-  for (let i = 0; i < favoriteBy?.length; i++) {
-    if (favoriteBy[i]?.id === user?.id) {
+interface CustomTheme extends Theme {
+  palette: Theme['palette'] & {
+    fsd: { main: string };
+    uix: { main: string };
+  };
+}
+
+interface FavoriteUser {
+  id: number;
+}
+
+interface HiringCardProps {
+  bootcamp: Bootcamp;
+  id: number;
+  name: string;
+  title: string;
+  projectDescription: string;
+  github: string;
+  youtubeId: string;
+  coverImage: string;
+  pdf: string;
+  calendly: string;
+  projectURL: string;
+  favoriteBy: FavoriteUser[];
+  avatarImage: string;
+  projectTypes: ProjectType[];
+}
+
+const includesFavorite = (
+  favoriteBy: FavoriteUser[] | undefined,
+  user: User | undefined,
+  name: string
+): boolean => {
+  for (let i = 0; i < (favoriteBy?.length || 0); i++) {
+    if (favoriteBy?.[i]?.id === user?.id) {
       return true;
     }
   }
   return false;
 };
 
-const HiringCard = ({
+const HiringCard: React.FC<HiringCardProps> = ({
   bootcamp,
   id,
   name,
@@ -57,9 +93,9 @@ const HiringCard = ({
   avatarImage,
   projectTypes,
 }) => {
-  const [open, setOpen] = useState(false);
-  const optionsIcon = useRef(null);
-  const theme = useTheme();
+  const [open, setOpen] = useState<boolean>(false);
+  const optionsIcon = useRef<SVGSVGElement>(null);
+  const theme = useTheme() as CustomTheme;
   const { Api } = useAxios();
   const { data: user } = hooks.useCurrentUser();
   const { mutate: deleteFavorite } = useMutation({
@@ -69,7 +105,7 @@ const HiringCard = ({
     mutationKey: [MUTATION_KEYS.POST_FAVORITE, { id }],
   });
 
-  const [isFavorite, setIsFavorite] = useState(
+  const [isFavorite, setIsFavorite] = useState<boolean>(
     includesFavorite(favoriteBy, user, name)
   );
 
@@ -80,7 +116,8 @@ const HiringCard = ({
       bootcamp,
     };
   };
-  const bootcampColor = useMemo(() => {
+
+  const bootcampColor = useMemo((): 'primary' | 'fsd' | 'uix' => {
     switch (bootcamp) {
       case "FSE":
         return "primary";
@@ -97,13 +134,13 @@ const HiringCard = ({
   const isMD = useMediaQuery(theme.breakpoints.down("md"));
   const { showModal } = useModal();
 
-  const flipCard = useCallback((e) => {
+  const flipCard = useCallback((e: MouseEvent<SVGSVGElement>): void => {
     hoveredOverLog({ ...analyticsBasicParams() });
     setOpen(true);
     e.stopPropagation();
   }, []);
 
-  const toggleIsFavorite = (e) => {
+  const toggleIsFavorite = (e: MouseEvent<HTMLDivElement>): void => {
     const operation = isFavorite ? deleteFavorite : createFavorite;
     operation({
       Api,
@@ -117,10 +154,15 @@ const HiringCard = ({
     setIsFavorite(includesFavorite(favoriteBy, user, name));
   }, [favoriteBy, user]);
 
-  const handleClick = (e, skipCheck, pressedOn) => {
+  const handleClick = (
+    e: MouseEvent<HTMLDivElement | HTMLButtonElement>,
+    skipCheck: boolean,
+    pressedOn: string
+  ): void => {
+    const target = e.target as HTMLElement;
     if (
       skipCheck ||
-      !["a", "button", "svg", "path"].includes(e.target.localName)
+      !["a", "button", "svg", "path"].includes(target.localName)
     ) {
       projectPressed({ ...analyticsBasicParams(), pressedOn });
       const modal = showModal(HiringDialog, {
@@ -138,7 +180,7 @@ const HiringCard = ({
     }
   };
 
-  const projectTypeHandle = () => {
+  const projectTypeHandle = (): string => {
     let str = "";
     projectTypes?.forEach((e, index) => {
       if (index > 0) {
@@ -153,12 +195,12 @@ const HiringCard = ({
   return (
     <div
       className={`hiring-card-main-container hiring-card-main-container-${bootcamp?.toLowerCase()}`}
-      onMouseOver={(e) => {
+      onMouseOver={() => {
         if (!("ontouchstart" in window)) {
           setOpen(true);
         }
       }}
-      onTouchStart={(e) => {
+      onTouchStart={() => {
         if (!("ontouchstart" in window)) {
           setOpen(true);
         }
@@ -167,9 +209,9 @@ const HiringCard = ({
         setOpen(false);
         hoveredOverLog({ ...analyticsBasicParams() });
       }}
-      onTouchEnd={(e) => {
-        // if the event wasn't a button click
-        if (!["a", "button", "svg", "path"].includes(e.target.localName)) {
+      onTouchEnd={(e: TouchEvent<HTMLDivElement>) => {
+        const target = e.target as HTMLElement;
+        if (!["a", "button", "svg", "path"].includes(target.localName)) {
           setOpen(false);
           hoveredOverLog({ ...analyticsBasicParams() });
         }
@@ -331,7 +373,7 @@ const HiringCard = ({
       <div className={`hiring-card-flip ${open && "flip-none"}`}>
         <MoreHorizIcon
           ref={optionsIcon}
-          onClick={(e) => flipCard(e)}
+          onClick={(e) => flipCard(e as unknown as MouseEvent<SVGSVGElement>)}
           sx={{ color: "#A5A6A9" }}
         />
       </div>
