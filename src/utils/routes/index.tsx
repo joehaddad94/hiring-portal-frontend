@@ -1,6 +1,8 @@
-import React from 'react';
-import HiringPortal from "../../pages/HiringPortal";
+import React, { lazy } from 'react';
 import MainLayout from "../../layouts/Main";
+
+// Lazy load page components for code splitting
+const HiringPortal = lazy(() => import("../../pages/HiringPortal"));
 
 interface RouteConfig {
   path: string;

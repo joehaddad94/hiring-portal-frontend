@@ -204,7 +204,7 @@ class ErrorBoundary extends React.Component {
 ---
 
 ### 10. dangerouslySetInnerHTML Without Sanitization
-**File:** `src/pages/HiringPortal/index.js` (Line 535)
+**File:** `src/pages/HiringPortal/index.tsx`
 
 ```javascript
 <span dangerouslySetInnerHTML={{ __html: item.question }} />
@@ -213,12 +213,12 @@ class ErrorBoundary extends React.Component {
 **Issue:** XSS vulnerability if question content comes from user input or external source.
 
 **Fix:**
-- [ ] Use a sanitization library like DOMPurify
-- [ ] Or refactor to avoid innerHTML entirely
+- [x] Created custom `sanitizeHtml` utility (`src/utils/helpers/sanitizeHtml.ts`)
+- [x] Applied sanitization to dangerouslySetInnerHTML usage
 
-```javascript
-import DOMPurify from 'dompurify';
-<span dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(item.question) }} />
+```typescript
+import { sanitizeHtml } from "../../utils/helpers/sanitizeHtml";
+<span dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.question) }} />
 ```
 
 ---
@@ -242,16 +242,17 @@ const HiringCard = React.memo(({ bootcamp, id, name, ... }) => {
 ---
 
 ### 12. Excessive Analytics on Hover
-**File:** `src/components/HiringCard/index.js` (Lines 103-107, 170-172)
+**File:** `src/components/HiringCard/index.tsx`, `src/components/UIXCard/index.tsx`
 
 **Issue:** `hoveredOverLog` fires on every mouse enter/leave, sending many API calls.
 
 **Fix:**
-- [ ] Debounce or throttle hover events
-- [ ] Or remove hover tracking (consider if this data is valuable)
+- [x] Created custom `debounce` utility (`src/utils/helpers/debounce.ts`)
+- [x] Applied debounce (1 second delay) to `hoveredOverLog` in `HiringCard`
+- [x] Applied debounce (1 second delay) to `hoveredOverLog` in `UIXCard`
 
-```javascript
-import { debounce } from 'lodash';
+```typescript
+import { debounce } from "../../utils/helpers/debounce";
 
 const debouncedHoverLog = useMemo(
   () => debounce(() => hoveredOverLog({...analyticsBasicParams()}), 1000),
@@ -262,19 +263,21 @@ const debouncedHoverLog = useMemo(
 ---
 
 ### 13. No Code Splitting / Lazy Loading
-**File:** `src/App.js`, `src/utils/routes/index.js`
+**File:** `src/App.tsx`, `src/utils/routes/index.tsx`
 
 **Issue:** All components are loaded upfront, increasing initial bundle size.
 
 **Fix:**
-- [ ] Use React.lazy for route components
-- [ ] Add Suspense fallback
+- [x] Use React.lazy for route components (`HiringPortal`, `LoginRedirect`)
+- [x] Add Suspense fallback with `<Loader SELogo />`
 
-```javascript
-const HiringPortal = React.lazy(() => import('./pages/HiringPortal'));
-const LoginRedirect = React.lazy(() => import('./pages/LoginRedirect'));
+```typescript
+// In routes/index.tsx
+const HiringPortal = lazy(() => import("../../pages/HiringPortal"));
 
-// In App.js
+// In App.tsx
+const LoginRedirect = lazy(() => import("./pages/LoginRedirect"));
+
 <Suspense fallback={<Loader SELogo />}>
   <Routes>...</Routes>
 </Suspense>
@@ -450,7 +453,7 @@ const displayError = (err) => {
 ### Phase 1 - Critical (Do First)
 1. [x] Fix hardcoded JWT token *(Development only - remove before production)*
 2. [ ] Remove commented-out auth code
-3. [ ] Add dangerouslySetInnerHTML sanitization
+3. [x] Add dangerouslySetInnerHTML sanitization
 
 ### Phase 2 - High Priority
 4. [x] Upgrade React to v18
@@ -461,10 +464,10 @@ const displayError = (err) => {
 
 ### Phase 3 - Medium Priority
 9. [ ] Add React.memo to list components
-10. [ ] Implement code splitting
+10. [x] Implement code splitting
 11. [x] Add Error Boundaries
-12. [ ] Fix analytics over-firing on hover
-13. [ ] Add PropTypes or TypeScript
+12. [x] Fix analytics over-firing on hover
+13. [x] Add PropTypes or TypeScript
 
 ### Phase 4 - Low Priority (Ongoing)
 14. [ ] Consolidate API logic

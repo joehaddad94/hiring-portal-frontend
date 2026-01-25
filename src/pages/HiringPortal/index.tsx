@@ -23,6 +23,7 @@ import { portalAccessed, searchLog } from "../../logger/analyticsTracking";
 import portalData from "./portal-data";
 import CustomButton from "../../components/ui-components/CustomButton";
 import "./border.scss";
+import { sanitizeHtml } from "../../utils/helpers/sanitizeHtml";
 import { Bootcamp, Student } from "../../types";
 import { StudentFilters } from "../../types/api";
 
@@ -521,7 +522,7 @@ const HiringPortal: React.FC = () => {
                   return (
                     <div key={index}>
                       <span
-                        dangerouslySetInnerHTML={{ __html: item.question }}
+                        dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.question) }}
                       />
                       <a
                         href={`/?bootcamp=${item?.link}`}

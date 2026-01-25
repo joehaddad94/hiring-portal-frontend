@@ -35,6 +35,7 @@ import { MUTATION_KEYS } from "../../api/config/keys";
 import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
 import CustomButton from "../ui-components/CustomButton";
 import { Bootcamp, User, ProjectType } from "../../types";
+import { debounce } from "../../utils/helpers/debounce";
 
 interface CustomTheme extends Theme {
   palette: Theme['palette'] & {
@@ -117,6 +118,12 @@ const HiringCard: React.FC<HiringCardProps> = ({
     };
   };
 
+  // Debounced hover log to prevent excessive analytics calls (1 second delay)
+  const debouncedHoverLog = useMemo(
+    () => debounce(() => hoveredOverLog({ ...analyticsBasicParams() }), 1000),
+    [user, name, bootcamp]
+  );
+
   const bootcampColor = useMemo((): 'primary' | 'fsd' | 'uix' => {
     switch (bootcamp) {
       case "FSE":
@@ -135,10 +142,10 @@ const HiringCard: React.FC<HiringCardProps> = ({
   const { showModal } = useModal();
 
   const flipCard = useCallback((e: MouseEvent<SVGSVGElement>): void => {
-    hoveredOverLog({ ...analyticsBasicParams() });
+    debouncedHoverLog();
     setOpen(true);
     e.stopPropagation();
-  }, []);
+  }, [debouncedHoverLog]);
 
   const toggleIsFavorite = (e: MouseEvent<HTMLDivElement>): void => {
     const operation = isFavorite ? deleteFavorite : createFavorite;
@@ -204,13 +211,13 @@ const HiringCard: React.FC<HiringCardProps> = ({
       }}
       onMouseLeave={() => {
         setOpen(false);
-        hoveredOverLog({ ...analyticsBasicParams() });
+        debouncedHoverLog();
       }}
       onTouchEnd={(e: TouchEvent<HTMLDivElement>) => {
         const target = e.target as HTMLElement;
         if (!["a", "button", "svg", "path"].includes(target.localName)) {
           setOpen(false);
-          hoveredOverLog({ ...analyticsBasicParams() });
+          debouncedHoverLog();
         }
       }}
     >

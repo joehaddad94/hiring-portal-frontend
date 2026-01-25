@@ -3,6 +3,7 @@ import React, {
   useRef,
   useCallback,
   useEffect,
+  useMemo,
   Dispatch,
   SetStateAction,
 } from "react";
@@ -24,6 +25,7 @@ import {
 } from "../../logger/analyticsTracking";
 import { hooks } from "../../api";
 import { Bootcamp } from "../../types";
+import { debounce } from "../../utils/helpers/debounce";
 
 interface CustomTheme extends Theme {
   palette: Theme['palette'] & {
@@ -118,6 +120,12 @@ const UIXHiringCard: React.FC<UIXHiringCardProps> = ({
     };
   };
 
+  // Debounced hover log to prevent excessive analytics calls (1 second delay)
+  const debouncedHoverLog = useMemo(
+    () => debounce(() => hoveredOverLog({ ...analyticsBasicParams() }), 1000),
+    [user, name, bootcamp]
+  );
+
   useEffect(() => {
     if (openOverlay === index) {
       translateToCenter();
@@ -147,7 +155,7 @@ const UIXHiringCard: React.FC<UIXHiringCardProps> = ({
   return (
     <div
       onMouseLeave={() => {
-        hoveredOverLog({ ...analyticsBasicParams() });
+        debouncedHoverLog();
       }}
       ref={cardRef}
       className={`card ${openOverlay === index && "open"}`}
