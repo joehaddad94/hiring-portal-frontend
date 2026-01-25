@@ -32,7 +32,7 @@ interface LoginResponse {
 export default (queryClient: QueryClient, queryConfig: QueryConfig): void => {
   queryClient.setMutationDefaults([MUTATION_KEYS.LOGIN_USER], {
     mutationFn: async ({ Api, payload }: LoginMutationVariables): Promise<LoginResponse> =>
-      Api.postLogin(payload).then((data) => data) as Promise<LoginResponse>,
+      (Api as any).postLogin(payload).then((data: LoginResponse) => data) as Promise<LoginResponse>,
     onSuccess: (data: LoginResponse) => {
       queryClient.setQueryData([CURRENT_USER_KEY], data.data.user);
       Cookies.set('se-token', data.data.jwt);

@@ -23,7 +23,7 @@ interface AxiosProviderProps {
 
 const AxiosContext = createContext<AxiosContextType | undefined>(undefined);
 
-export default function AxiosProvider({ children }: AxiosProviderProps): JSX.Element {
+export default function AxiosProvider({ children }: AxiosProviderProps): React.ReactElement {
   const axios = useMemo(() => {
     const axiosInstance = Axios.create({
       baseURL: process.env.REACT_APP_API_HOST,

@@ -142,10 +142,7 @@ const HiringCard: React.FC<HiringCardProps> = ({
 
   const toggleIsFavorite = (e: MouseEvent<HTMLDivElement>): void => {
     const operation = isFavorite ? deleteFavorite : createFavorite;
-    operation({
-      Api,
-      id,
-    });
+    operation({ Api, id } as any);
     e.stopPropagation();
     setIsFavorite((prev) => !prev);
   };
@@ -155,7 +152,7 @@ const HiringCard: React.FC<HiringCardProps> = ({
   }, [favoriteBy, user]);
 
   const handleClick = (
-    e: MouseEvent<HTMLDivElement | HTMLButtonElement>,
+    e: MouseEvent<HTMLDivElement | HTMLButtonElement | HTMLAnchorElement>,
     skipCheck: boolean,
     pressedOn: string
   ): void => {

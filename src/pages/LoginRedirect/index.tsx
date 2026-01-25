@@ -39,7 +39,7 @@ const LoginRedirect: React.FC = () => {
         // Successfully logged with Strapi
         // Now saving the jwt to use it for future authenticated requests to Strapi
         Cookies.set('se-token', res.jwt);
-        queryClient.setQueryData(CURRENT_USER_KEY, res.user);
+        queryClient.setQueryData([CURRENT_USER_KEY], res.user);
         setTimeout(() => navigate('/'), 3000); // Redirect to homepage after 3 sec
       })
       .catch((err: Error) => {

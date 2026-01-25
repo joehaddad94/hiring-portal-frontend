@@ -2,13 +2,16 @@ import React, { ReactNode } from 'react';
 import { Button, ButtonProps } from "@mui/material";
 import './styles.scss';
 
-interface SEButtonProps extends ButtonProps {
+type SEButtonProps = ButtonProps & {
   children?: ReactNode;
-}
+  href?: string;
+  target?: string;
+};
 
 const SEButton: React.FC<SEButtonProps> = ({ children, ...props }) => {
   return (
     <Button
+      component={props.href ? 'a' : 'button'}
       className='se-button'
       sx={{ color: "#363738" }}
       style={{ borderRadius: '0px !important' }}

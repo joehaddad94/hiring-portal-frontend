@@ -28,7 +28,7 @@ const WelcomeScreen: React.FC = () => {
           Welcome to SE Hiring Portal
         </Typography>
 
-        <SEButton variant={"contained"} className={"access-button"} onClick={loginWithRedirect}>
+        <SEButton variant={"contained"} className={"access-button"} onClick={() => loginWithRedirect()}>
           Access the Portal
         </SEButton>
       </div>

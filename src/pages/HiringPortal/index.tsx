@@ -24,6 +24,7 @@ import portalData from "./portal-data";
 import CustomButton from "../../components/ui-components/CustomButton";
 import "./border.scss";
 import { Bootcamp, Student } from "../../types";
+import { StudentFilters } from "../../types/api";
 
 interface CustomTheme extends Theme {
   palette: Theme['palette'] & {
@@ -42,14 +43,8 @@ interface LookingForQuestion {
   link: Bootcamp;
 }
 
-interface Filters {
+interface Filters extends StudentFilters {
   bootcamp: Bootcamp;
-  languages?: string[];
-  projectTypes?: string[];
-  favorite?: boolean;
-  databaseTechnologies?: string[];
-  cloudPlatforms?: string[];
-  dataVisualizationTools?: string[];
 }
 
 export const CustomTextField = styled(TextField)({
@@ -102,7 +97,7 @@ const HiringPortal: React.FC = () => {
     data: students,
     isLoading: isLoadingStudents,
     refetch,
-  } = hooks.useStudents({ filters });
+  } = hooks.useStudents(filters);
   const [studentsData, setStudentsData] = useState<Student[]>([]);
 
   // uix animations
