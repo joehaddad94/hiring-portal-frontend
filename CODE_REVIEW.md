@@ -309,7 +309,7 @@ const handleLanguagesChange = useCallback((e: SyntheticEvent, newValue: string[]
 ---
 
 ### 15. Direct Window Manipulation
-**File:** `src/pages/HiringPortal/index.js` (Lines 43-55)
+**File:** `src/pages/HiringPortal/index.tsx`
 
 ```javascript
 function disableScroll() {
@@ -324,8 +324,26 @@ function disableScroll() {
 - Not cleaned up properly
 
 **Fix:**
-- [ ] Use CSS `overflow: hidden` on body instead
-- [ ] Or use proper event listener with cleanup
+- [x] Use CSS `overflow: hidden` on body instead
+- [x] Save/restore scroll position properly
+
+```typescript
+function disableScroll(): void {
+  scrollPosition = window.scrollY;
+  document.body.style.overflow = 'hidden';
+  document.body.style.position = 'fixed';
+  document.body.style.top = `-${scrollPosition}px`;
+  document.body.style.width = '100%';
+}
+
+function enableScroll(): void {
+  document.body.style.overflow = '';
+  document.body.style.position = '';
+  document.body.style.top = '';
+  document.body.style.width = '';
+  window.scrollTo(0, scrollPosition);
+}
+```
 
 ---
 

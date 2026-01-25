@@ -61,17 +61,23 @@ export const CustomTextField = styled(TextField)({
   },
 });
 
-function disableScroll(): void {
-  const scrollTop = window.scrollY || document.documentElement.scrollTop;
-  const scrollLeft = window.scrollX || document.documentElement.scrollLeft;
+// Scroll lock using CSS - cleaner than manipulating window.onscroll
+let scrollPosition = 0;
 
-  window.onscroll = function () {
-    window.scrollTo(scrollLeft, scrollTop);
-  };
+function disableScroll(): void {
+  scrollPosition = window.scrollY;
+  document.body.style.overflow = 'hidden';
+  document.body.style.position = 'fixed';
+  document.body.style.top = `-${scrollPosition}px`;
+  document.body.style.width = '100%';
 }
 
 function enableScroll(): void {
-  window.onscroll = function () {};
+  document.body.style.overflow = '';
+  document.body.style.position = '';
+  document.body.style.top = '';
+  document.body.style.width = '';
+  window.scrollTo(0, scrollPosition);
 }
 
 const HiringPortal: React.FC = () => {
