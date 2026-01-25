@@ -1,12 +1,24 @@
 import React, { useState, useCallback, useMemo } from "react";
 import MenuItem from "@mui/material/MenuItem";
-import Select from "@mui/material/Select";
+import Select, { SelectChangeEvent } from "@mui/material/Select";
 import "./styles.scss";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
-import { useTheme } from "@emotion/react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useTheme, Theme } from "@mui/material/styles";
+import { useLocation, useNavigate, Location, NavigateFunction } from "react-router-dom";
+import { Bootcamp } from "../../../types";
 
-const getBootcamp = (queryParams, navigate, location) => {
+interface CustomTheme extends Theme {
+  palette: Theme['palette'] & {
+    fsd: { main: string };
+    uix: { main: string };
+  };
+}
+
+const getBootcamp = (
+  queryParams: URLSearchParams,
+  navigate: NavigateFunction,
+  location: Location
+): Bootcamp => {
   const bootcamp = queryParams.get("bootcamp");
   if (!bootcamp || !["FSE", "UIX", "FSD"].includes(bootcamp)) {
     queryParams.set("bootcamp", "FSE");
@@ -16,36 +28,36 @@ const getBootcamp = (queryParams, navigate, location) => {
     });
     return "FSE";
   }
-  return bootcamp;
+  return bootcamp as Bootcamp;
 };
 
-const BootcampSelect = () => {
+const BootcampSelect: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
   const queryParams = new URLSearchParams(location.search);
 
-  const [bootcamp, setbootcamp] = useState(
+  const [bootcamp, setBootcamp] = useState<Bootcamp>(
     getBootcamp(queryParams, navigate, location)
   );
-  const [open, setOpen] = useState(false);
-  const theme = useTheme();
+  const [open, setOpen] = useState<boolean>(false);
+  const theme = useTheme() as CustomTheme;
 
-  const handleChange = (event) => {
-    setbootcamp(event.target.value);
-    queryParams.set("bootcamp", event.target.value);
-    // Updating the URL with modified bootcamp query parameter
+  const handleChange = (event: SelectChangeEvent<Bootcamp>): void => {
+    const value = event.target.value as Bootcamp;
+    setBootcamp(value);
+    queryParams.set("bootcamp", value);
     navigate({
       pathname: location.pathname,
       search: `?${queryParams.toString()}`,
     });
   };
 
-  const toggleOpen = useCallback(() => {
+  const toggleOpen = useCallback((): void => {
     setOpen(!open);
-  }, []);
+  }, [open]);
 
-  const bootcampColor = useMemo(() => {
+  const bootcampColor = useMemo((): string => {
     const { palette } = theme;
     switch (bootcamp) {
       case "FSE":
@@ -57,20 +69,18 @@ const BootcampSelect = () => {
       default:
         return palette.primary.main;
     }
-  }, [bootcamp]);
+  }, [bootcamp, theme]);
 
   return (
     <div className="bootcamp-select">
-      <Select
+      <Select<Bootcamp>
         open={open}
-        onAbort={() => setOpen(false)}
         onClose={() => setOpen(false)}
         onOpen={() => setOpen(true)}
         value={bootcamp}
         onChange={handleChange}
         displayEmpty
         inputProps={{ "aria-label": "select bootcamp" }}
-        mr={4}
         size="small"
         sx={{ color: bootcampColor, fontWeight: "bold", fontSize: "12px" }}
         IconComponent={() => (
