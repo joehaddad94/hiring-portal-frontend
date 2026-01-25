@@ -350,15 +350,23 @@ function enableScroll(): void {
 ## 🔵 LOW - Structure & Organization
 
 ### 16. Duplicated API Logic
-**Files:** `src/context/axios/index.js` AND `src/api/` folder
+**Files:** ~~`src/context/axios/index.js`~~ AND `src/api/` folder
 
 **Issue:** Two separate systems for API calls exist:
-- Axios context with manual methods
+- ~~Axios context with manual methods~~
 - React Query hooks
 
 **Fix:**
-- [ ] Consolidate API logic into one approach (recommend React Query only)
-- [ ] Remove redundant axios context methods that duplicate hook functionality
+- [x] Consolidate API logic into one approach (React Query only)
+- [x] Remove redundant axios context (deleted `src/context/axios/`)
+
+**Changes made:**
+- Created centralized API client (`src/api/client.ts`) with auth interceptor
+- Created API service functions (`src/api/services/`) for students, user, favorites
+- Updated React Query hooks to use services directly (no context dependency)
+- Updated mutations to not require `Api` parameter
+- Removed `AxiosProvider` from app root
+- Deleted `src/context/axios/` folder
 
 ---
 
@@ -495,7 +503,7 @@ const displayError = (err) => {
 13. [x] Add PropTypes or TypeScript
 
 ### Phase 4 - Low Priority (Ongoing)
-14. [ ] Consolidate API logic
+14. [x] Consolidate API logic
 15. [x] Standardize file naming
 16. [ ] Add environment validation
 17. [ ] Improve accessibility

@@ -1,7 +1,7 @@
 import { useQuery, UseQueryResult, QueryClient } from '@tanstack/react-query';
-import { useAxios } from "../../context/axios";
 import { FAVORITE_KEY } from "../config/keys";
 import { Student } from "../../types";
+import { getFavorites } from "../services";
 
 interface QueryConfig {
   retry?: number;
@@ -22,12 +22,9 @@ export default (queryClient: QueryClient, queryConfig: QueryConfig): FavoriteHoo
   };
 
   const useFavorites = (): UseQueryResult<Student[], Error> => {
-    const { Api } = useAxios();
-
     return useQuery({
       queryKey: [FAVORITE_KEY],
-      queryFn: async () =>
-        Api.getFavorites().then(({ data }) => data.data),
+      queryFn: () => getFavorites(),
       ...defaultOptions,
       staleTime: 1000000,
     });

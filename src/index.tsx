@@ -10,7 +10,6 @@ import { SE_LIGHT_GREY, SE_GREEN } from "./utils/constants/colors";
 import Auth0ProviderWithHistory from "./auth/auth0-provider-with-history";
 import mixpanel from "mixpanel-browser";
 import { CssBaseline } from "@mui/material";
-import AxiosProvider from "./context/axios";
 import { queryClient, QueryClientProvider, ReactQueryDevtools } from "./api";
 import ErrorBoundary from "./components/ErrorBoundary";
 
@@ -54,21 +53,19 @@ const root = createRoot(container);
 root.render(
   <Router>
     <Auth0ProviderWithHistory>
-      <AxiosProvider>
-        <QueryClientProvider client={queryClient}>
-          {process.env.REACT_APP_ENV !== "production" && (
-            <ReactQueryDevtools initialIsOpen />
-          )}
-          <ThemeProvider theme={Theme}>
-            <CssBaseline />
-            <ErrorBoundary>
-              <ModalProvider>
-                <App />
-              </ModalProvider>
-            </ErrorBoundary>
-          </ThemeProvider>
-        </QueryClientProvider>
-      </AxiosProvider>
+      <QueryClientProvider client={queryClient}>
+        {process.env.REACT_APP_ENV !== "production" && (
+          <ReactQueryDevtools initialIsOpen />
+        )}
+        <ThemeProvider theme={Theme}>
+          <CssBaseline />
+          <ErrorBoundary>
+            <ModalProvider>
+              <App />
+            </ModalProvider>
+          </ErrorBoundary>
+        </ThemeProvider>
+      </QueryClientProvider>
     </Auth0ProviderWithHistory>
   </Router>
 );

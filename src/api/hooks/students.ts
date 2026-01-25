@@ -1,8 +1,8 @@
 import { useQuery, UseQueryResult, QueryClient } from '@tanstack/react-query';
-import { useAxios } from "../../context/axios";
 import { buildStudentKey } from "../config/keys";
 import { Student } from "../../types";
 import { StudentFilters } from "../../types/api";
+import { getStudents } from "../services";
 import qs from 'qs';
 
 interface QueryConfig {
@@ -24,14 +24,11 @@ export default (queryClient: QueryClient, queryConfig: QueryConfig): StudentHook
   };
 
   const useStudents = (filter: StudentFilters = {}): UseQueryResult<Student[], Error> => {
-    const { Api } = useAxios();
-
-    const query_string = qs.stringify(filter, { encode: false });
+    const queryString = qs.stringify(filter, { encode: false });
 
     return useQuery({
       queryKey: [buildStudentKey(), filter],
-      queryFn: async () =>
-        Api.getStudents(query_string).then(({ data }) => data),
+      queryFn: () => getStudents(queryString),
       ...defaultOptions,
       staleTime: 0,
     });

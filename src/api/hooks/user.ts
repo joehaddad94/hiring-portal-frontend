@@ -1,7 +1,7 @@
 import { useQuery, UseQueryResult, QueryClient } from "@tanstack/react-query";
-import { useAxios } from "../../context/axios";
 import { CURRENT_USER_KEY } from "../config/keys";
 import { User } from "../../types";
+import { getCurrentUser } from "../services";
 
 interface QueryConfig {
   retry?: number;
@@ -22,11 +22,9 @@ export default (queryClient: QueryClient, queryConfig: QueryConfig): UserHooks =
   };
 
   const useCurrentUser = (): UseQueryResult<User, Error> => {
-    const { Api } = useAxios();
-
     return useQuery({
       queryKey: [CURRENT_USER_KEY],
-      queryFn: async () => Api.getUser().then(({ data }) => data),
+      queryFn: getCurrentUser,
       ...defaultOptions,
       staleTime: 1000000,
     });

@@ -30,7 +30,6 @@ import {
 import { hooks, useMutation } from "../../api";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import FavoriteIcon from "@mui/icons-material/Favorite";
-import { useAxios } from "../../context/axios";
 import { MUTATION_KEYS } from "../../api/config/keys";
 import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
 import CustomButton from "../ui-components/CustomButton";
@@ -97,12 +96,11 @@ const HiringCard: React.FC<HiringCardProps> = ({
   const [open, setOpen] = useState<boolean>(false);
   const optionsIcon = useRef<SVGSVGElement>(null);
   const theme = useTheme() as CustomTheme;
-  const { Api } = useAxios();
   const { data: user } = hooks.useCurrentUser();
-  const { mutate: deleteFavorite } = useMutation({
+  const { mutate: deleteFavorite } = useMutation<void, Error, { id: number }>({
     mutationKey: [MUTATION_KEYS.DELETE_FAVORITE, { id }],
   });
-  const { mutate: createFavorite } = useMutation({
+  const { mutate: createFavorite } = useMutation<void, Error, { id: number }>({
     mutationKey: [MUTATION_KEYS.POST_FAVORITE, { id }],
   });
 
@@ -149,7 +147,7 @@ const HiringCard: React.FC<HiringCardProps> = ({
 
   const toggleIsFavorite = (e: MouseEvent<HTMLDivElement>): void => {
     const operation = isFavorite ? deleteFavorite : createFavorite;
-    operation({ Api, id } as any);
+    operation({ id });
     e.stopPropagation();
     setIsFavorite((prev) => !prev);
   };
