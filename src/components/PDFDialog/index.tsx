@@ -23,11 +23,11 @@ const PDFDialog: React.FC<PDFDialogProps> = ({ pdf, name, onCancel, ...props }) 
 
   return (
     <Dialog {...props} className={"pdf-modal-dialog"}>
-      <div style={{ display: 'flex', placeContent: 'space-between', padding: '5%' }}>
+      <div className="pdf-dialog__header">
         <Typography variant={"h4"} fontWeight={"bolder"} sx={{ fontSize: '30px' }}>
           {name}'s CV
         </Typography>
-        <ClearIcon style={{ cursor: 'pointer' }} onClick={onCancel} />
+        <ClearIcon className="pdf-dialog__close-icon" onClick={onCancel} />
       </div>
       <Document
         file={pdf}

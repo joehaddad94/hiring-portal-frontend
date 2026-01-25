@@ -1,0 +1,10 @@
+@import '../../assets/styles/variables';
+
+.login-redirect {
+  &__error {
+    display: flex;
+    place-content: center;
+    place-items: center;
+    min-height: 100vh;
+  }
+}

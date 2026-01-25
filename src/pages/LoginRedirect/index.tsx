@@ -6,6 +6,7 @@ import { queryClient } from "../../api";
 import { CURRENT_USER_KEY } from "../../api/config/keys";
 import { Typography } from "@mui/material";
 import { useAuth0 } from "@auth0/auth0-react";
+import './styles.scss';
 
 const backendUrl: string = process.env.REACT_APP_API_HOST || '';
 
@@ -51,7 +52,7 @@ const LoginRedirect: React.FC = () => {
 
   if (text) {
     return (
-      <div style={{ display: 'flex', placeContent: 'center', placeItems: 'center' }}>
+      <div className="login-redirect__error">
         <Typography textAlign={"center"}>
           You are not allowed to enter the portal, you will be redirected to the login screen
         </Typography>

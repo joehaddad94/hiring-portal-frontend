@@ -162,8 +162,11 @@ import { Redirect, useHistory, useLocation } from "react-router-dom";  // Unused
 
 **Fix:**
 - [x] Standardize style file naming (recommend `styles.scss`)
-- [ ] Move all inline styles to SCSS files *(Large refactor - skip for now)*
-- [ ] Use CSS variables or theme for colors *(Large refactor - skip for now)*
+- [x] Enhanced `_variables.scss` with CSS custom properties (`:root` variables)
+- [x] Added `styles.scss` to `ErrorBoundary` component
+- [x] Added `styles.scss` to `LoginRedirect` page
+- [x] Moved inline styles to SCSS in `ErrorBoundary`, `LoginRedirect`, `PDFDialog`
+- [ ] Move remaining inline styles to SCSS *(Note: MUI `sx` props are kept as they're the recommended approach for MUI components)*
 
 ---
 

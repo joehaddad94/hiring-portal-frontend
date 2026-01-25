@@ -1,0 +1,15 @@
+@import '../../assets/styles/variables';
+
+.pdf-modal-dialog {
+  .pdf-dialog {
+    &__header {
+      display: flex;
+      place-content: space-between;
+      padding: 5%;
+    }
+
+    &__close-icon {
+      cursor: pointer;
+    }
+  }
+}
