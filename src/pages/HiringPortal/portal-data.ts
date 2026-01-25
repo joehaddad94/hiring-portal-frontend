@@ -1,4 +1,13 @@
-const hiringPortalData = {
+import { Bootcamp } from "../../types";
+
+interface PortalDataItem {
+  title: string;
+  below_title: string;
+}
+
+type HiringPortalData = Record<Bootcamp, PortalDataItem>;
+
+const hiringPortalData: HiringPortalData = {
   FSE: {
     title: "FSE",
     below_title:

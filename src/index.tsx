@@ -14,6 +14,17 @@ import AxiosProvider from "./context/axios";
 import { queryClient, QueryClientProvider, ReactQueryDevtools } from "./api";
 import ErrorBoundary from "./components/ErrorBoundary";
 
+declare module '@mui/material/styles' {
+  interface Palette {
+    uix: Palette['primary'];
+    fsd: Palette['primary'];
+  }
+  interface PaletteOptions {
+    uix?: PaletteOptions['primary'];
+    fsd?: PaletteOptions['primary'];
+  }
+}
+
 const Theme = createTheme({
   palette: {
     primary: {
@@ -34,9 +45,12 @@ const Theme = createTheme({
   },
 });
 
-mixpanel.init(process.env.REACT_APP_MIXPANEL_TOKEN, { debug: process.env.REACT_APP_ENV === "development" });
+mixpanel.init(process.env.REACT_APP_MIXPANEL_TOKEN || '', { debug: process.env.REACT_APP_ENV === "development" });
 
-const root = createRoot(document.getElementById("root"));
+const container = document.getElementById("root");
+if (!container) throw new Error('Failed to find the root element');
+
+const root = createRoot(container);
 root.render(
   <Router>
     <Auth0ProviderWithHistory>

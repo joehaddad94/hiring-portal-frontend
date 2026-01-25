@@ -4,7 +4,7 @@ import { ROUTES_WITH_LAYOUT } from "./utils/routes";
 import AuthRoute from "./router/AuthRoute";
 import LoginRedirect from "./pages/LoginRedirect";
 
-const App = () => {
+const App: React.FC = () => {
   return (
     <Routes>
       <Route path="/connect/:providerName" element={<LoginRedirect />} />

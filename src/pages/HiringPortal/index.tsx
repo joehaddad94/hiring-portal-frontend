@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from "react";
+import React, { useEffect, useState, useMemo, ChangeEvent, SyntheticEvent } from "react";
 import { styled, useTheme } from "@mui/styles";
 import {
   Autocomplete,
@@ -8,6 +8,7 @@ import {
   Typography,
   useMediaQuery,
   Stack,
+  Theme,
 } from "@mui/material";
 import HiringCard from "../../components/HiringCard";
 
@@ -22,6 +23,34 @@ import { portalAccessed, searchLog } from "../../logger/analyticsTracking";
 import portalData from "./portal-data";
 import CustomButton from "../../components/ui-components/CustomButton";
 import "./border.scss";
+import { Bootcamp, Student } from "../../types";
+
+interface CustomTheme extends Theme {
+  palette: Theme['palette'] & {
+    fsd: { main: string };
+    uix: { main: string };
+  };
+}
+
+interface TransformPosition {
+  x: number;
+  y: number;
+}
+
+interface LookingForQuestion {
+  question: string;
+  link: Bootcamp;
+}
+
+interface Filters {
+  bootcamp: Bootcamp;
+  languages?: string[];
+  projectTypes?: string[];
+  favorite?: boolean;
+  databaseTechnologies?: string[];
+  cloudPlatforms?: string[];
+  dataVisualizationTools?: string[];
+}
 
 export const CustomTextField = styled(TextField)({
   "& .MuiFilledInput-root": {
@@ -36,8 +65,7 @@ export const CustomTextField = styled(TextField)({
   },
 });
 
-function disableScroll() {
-  // Get the current page scroll position
+function disableScroll(): void {
   const scrollTop = window.scrollY || document.documentElement.scrollTop;
   const scrollLeft = window.scrollX || document.documentElement.scrollLeft;
 
@@ -46,47 +74,47 @@ function disableScroll() {
   };
 }
 
-function enableScroll() {
+function enableScroll(): void {
   window.onscroll = function () {};
 }
 
-const HiringPortal = () => {
+const HiringPortal: React.FC = () => {
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
 
   const { data: user, isLoading: isLoadingUser } = hooks.useCurrentUser();
 
   // common filters
-  const [languages, setLanguages] = useState([]);
-  const [projectTypes, setProjectTypes] = useState([]);
-  const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [languages, setLanguages] = useState<string[]>([]);
+  const [projectTypes, setProjectTypes] = useState<string[]>([]);
+  const [favoritesOnly, setFavoritesOnly] = useState<boolean>(false);
 
-  const [bootcamp, setBootcamp] = useState(queryParams.get("bootcamp") || "FSE");
+  const [bootcamp, setBootcamp] = useState<Bootcamp>((queryParams.get("bootcamp") as Bootcamp) || "FSE");
 
   // fsd filters
-  const [databaseTechnologies, setDatabaseTech] = useState([]);
-  const [cloudPlatforms, setCloudPlatforms] = useState([]);
-  const [dataVisualizationTools, setDataVisualization] = useState([]);
+  const [databaseTechnologies, setDatabaseTech] = useState<string[]>([]);
+  const [cloudPlatforms, setCloudPlatforms] = useState<string[]>([]);
+  const [dataVisualizationTools, setDataVisualization] = useState<string[]>([]);
 
-  const [filters, setFilters] = useState({ bootcamp: bootcamp || "FSE" });
+  const [filters, setFilters] = useState<Filters>({ bootcamp: bootcamp || "FSE" });
 
   const {
     data: students,
     isLoading: isLoadingStudents,
     refetch,
   } = hooks.useStudents({ filters });
-  const [studentsData, setStudentsData] = useState([]);
+  const [studentsData, setStudentsData] = useState<Student[]>([]);
 
   // uix animations
-  const [openOverlay, setOpenOverlay] = useState(-1);
-  const [transform, setTransform] = useState({ x: 0, y: 0 });
-  const theme = useTheme();
+  const [openOverlay, setOpenOverlay] = useState<number>(-1);
+  const [transform, setTransform] = useState<TransformPosition>({ x: 0, y: 0 });
+  const theme = useTheme() as CustomTheme;
   const { palette } = theme;
 
   const isSmall = useMediaQuery(theme.breakpoints.down("md"));
   const isSM = useMediaQuery(theme.breakpoints.down("sm"));
 
-  const bootcampColor = useMemo(() => {
+  const bootcampColor = useMemo((): string => {
     switch (bootcamp) {
       case "FSE":
         return palette.primary.main;
@@ -97,10 +125,10 @@ const HiringPortal = () => {
       default:
         return palette.primary.main;
     }
-  }, [location, bootcamp]);
+  }, [location, bootcamp, palette]);
 
-  const getLookingForQuestions = (bootcamp) => {
-    const lookingForQuestions = [];
+  const getLookingForQuestions = (bootcamp: Bootcamp): LookingForQuestion[] => {
+    const lookingForQuestions: LookingForQuestion[] = [];
 
     if (bootcamp !== "FSE") {
       lookingForQuestions.push({
@@ -130,10 +158,10 @@ const HiringPortal = () => {
 
   useEffect(() => {
     const queryParams = new URLSearchParams(location.search);
-    setBootcamp(queryParams.get("bootcamp") || "FSE");
+    setBootcamp((queryParams.get("bootcamp") as Bootcamp) || "FSE");
   }, [location]);
 
-  const reset = () => {
+  const reset = (): void => {
     setLanguages([]);
     setProjectTypes([]);
     setFavoritesOnly(false);
@@ -160,7 +188,7 @@ const HiringPortal = () => {
 
   useEffect(() => {
     if (students && Array.isArray(students)) {
-      const sorted = students.reduce((updated, current) => {
+      const sorted = students.reduce<Record<number, Student[]>>((updated, current) => {
         const priority = current.priority;
         updated[priority] = [...(updated[priority] || []), current];
 
@@ -280,7 +308,7 @@ const HiringPortal = () => {
                       multiple
                       size="small"
                       value={projectTypes}
-                      onChange={(e, newValue) => {
+                      onChange={(e: SyntheticEvent, newValue: string[]) => {
                         setProjectTypes(newValue);
                       }}
                       options={bootcamps_project_types[bootcamp]}
@@ -312,7 +340,7 @@ const HiringPortal = () => {
                         multiple
                         size="small"
                         value={languages}
-                        onChange={(e, newValue) => {
+                        onChange={(e: SyntheticEvent, newValue: string[]) => {
                           setLanguages(newValue);
                         }}
                         options={bootcamps_languages[bootcamp]}
@@ -350,7 +378,7 @@ const HiringPortal = () => {
                         multiple
                         size="small"
                         value={dataVisualizationTools}
-                        onChange={(e, newValue) => {
+                        onChange={(e: SyntheticEvent, newValue: string[]) => {
                           setDataVisualization(newValue);
                         }}
                         options={fsd_filters["Data Visualization"]}
@@ -382,7 +410,7 @@ const HiringPortal = () => {
                         multiple
                         size="small"
                         value={databaseTechnologies}
-                        onChange={(e, newValue) => {
+                        onChange={(e: SyntheticEvent, newValue: string[]) => {
                           setDatabaseTech(newValue);
                         }}
                         options={fsd_filters["Database Technologies"]}
@@ -422,7 +450,7 @@ const HiringPortal = () => {
                       color="secondary"
                       size="small"
                       checked={favoritesOnly}
-                      onChange={(event) =>
+                      onChange={(event: ChangeEvent<HTMLInputElement>) =>
                         setFavoritesOnly(event.target.checked)
                       }
                       inputProps={{ "aria-label": "controlled" }}
@@ -466,7 +494,7 @@ const HiringPortal = () => {
                       favorite: favoritesOnly,
                       bootcamp,
                       databaseTechnologies: databaseTechnologies?.map(
-                        (item) => item.name
+                        (item) => item
                       ),
                       cloudPlatforms,
                       dataVisualizationTools,
@@ -535,7 +563,7 @@ const HiringPortal = () => {
                   <Grid
                     sx={{
                       transition: ".3s ease-out",
-                      postition: "relative",
+                      position: "relative",
                       zIndex: openOverlay === index ? 100 : 0,
                       transform:
                         openOverlay === index
