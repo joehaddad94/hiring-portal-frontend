@@ -1,2 +1,0 @@
-export const STALE_TIME_MILLISECONDS = 0;
-export const GC_TIME_MILLISECONDS = 1000 * 60 * 5;
