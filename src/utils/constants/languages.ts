@@ -1,4 +1,6 @@
-const FSE_LANGUAGES = [
+import { Bootcamp } from '../../types';
+
+const FSE_LANGUAGES: string[] = [
   "Angular",
   "Arduino",
   "Bun",
@@ -34,10 +36,12 @@ const FSE_LANGUAGES = [
   "TensorFlow",
   "Vue.js",
 ];
-const FSD_LANGUAGES = ["DAX", "Python", "SQL"];
-const UIX_LANGUAGES = [];
 
-const languages = {
+const FSD_LANGUAGES: string[] = ["DAX", "Python", "SQL"];
+
+const UIX_LANGUAGES: string[] = [];
+
+const languages: Record<Bootcamp, string[]> = {
   FSE: FSE_LANGUAGES,
   FSD: FSD_LANGUAGES,
   UIX: UIX_LANGUAGES,
