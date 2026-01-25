@@ -93,7 +93,7 @@ root.render(<App />);
 ### 4. react-query v3 → @tanstack/react-query v5 Upgrade
 **File:** `package.json`
 
-**Current:** `"react-query": "^3.34.14"`
+**Current:** ~~`"react-query": "^3.34.14"`~~ → `"@tanstack/react-query": "^5.x"`
 
 **Issues:**
 - Package renamed to `@tanstack/react-query`
@@ -101,9 +101,9 @@ root.render(<App />);
 - Missing new features
 
 **Fix:**
-- [ ] Install `@tanstack/react-query`
-- [ ] Update imports throughout codebase
-- [ ] Update query/mutation syntax
+- [x] Install `@tanstack/react-query`
+- [x] Update imports throughout codebase
+- [x] Update query/mutation syntax (`cacheTime` → `gcTime`, `queryKey` must be array)
 
 ---
 
@@ -458,7 +458,7 @@ const displayError = (err) => {
 ### Phase 2 - High Priority
 4. [x] Upgrade React to v18
 5. [x] Upgrade react-router-dom to v6
-6. [ ] Upgrade react-query to @tanstack/react-query
+6. [x] Upgrade react-query to @tanstack/react-query
 7. [x] Clean up unused imports
 8. [x] Remove commented code
 

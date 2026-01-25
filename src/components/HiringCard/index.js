@@ -62,14 +62,12 @@ const HiringCard = ({
   const theme = useTheme();
   const { Api } = useAxios();
   const { data: user } = hooks.useCurrentUser();
-  const { mutate: deleteFavorite } = useMutation([
-    MUTATION_KEYS.DELETE_FAVORITE,
-    { id },
-  ]);
-  const { mutate: createFavorite } = useMutation([
-    MUTATION_KEYS.POST_FAVORITE,
-    { id },
-  ]);
+  const { mutate: deleteFavorite } = useMutation({
+    mutationKey: [MUTATION_KEYS.DELETE_FAVORITE, { id }],
+  });
+  const { mutate: createFavorite } = useMutation({
+    mutationKey: [MUTATION_KEYS.POST_FAVORITE, { id }],
+  });
 
   const [isFavorite, setIsFavorite] = useState(
     includesFavorite(favoriteBy, user, name)
