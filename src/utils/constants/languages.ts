@@ -43,6 +43,7 @@ const UIX_LANGUAGES: string[] = [];
 
 const languages: Record<Bootcamp, string[]> = {
   FSE: FSE_LANGUAGES,
+  FSW: FSE_LANGUAGES,
   FSD: FSD_LANGUAGES,
   UIX: UIX_LANGUAGES,
 };

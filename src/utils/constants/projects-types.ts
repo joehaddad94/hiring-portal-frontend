@@ -20,6 +20,7 @@ const UIX_PROJECT_TYPES: string[] = [
 
 const project_types: Record<Bootcamp, string[]> = {
   FSE: FSE_PROJECT_TYPES,
+  FSW: FSE_PROJECT_TYPES,
   FSD: FSD_PROJECT_TYPES,
   UIX: UIX_PROJECT_TYPES,
 };

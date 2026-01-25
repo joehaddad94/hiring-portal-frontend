@@ -29,4 +29,4 @@ export interface User {
   favorites?: Student[];
 }
 
-export type Bootcamp = 'FSE' | 'FSD' | 'UIX';
+export type Bootcamp = 'FSE' | 'FSW' | 'FSD' | 'UIX';

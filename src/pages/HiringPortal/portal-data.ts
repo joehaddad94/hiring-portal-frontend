@@ -13,6 +13,11 @@ const hiringPortalData: HiringPortalData = {
     below_title:
       "find FSE graduates, check their final projects, resumes, githubs and more...",
   },
+  FSW: {
+    title: "FSW",
+    below_title:
+      "find FSW graduates, check their final projects, resumes, githubs and more...",
+  },
   UIX: {
     title: "UIX",
     below_title:

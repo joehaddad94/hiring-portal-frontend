@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo, ChangeEvent, SyntheticEvent } from "react";
+import React, { useEffect, useState, useMemo, useRef, ChangeEvent, SyntheticEvent } from "react";
 import { styled, useTheme } from "@mui/styles";
 import {
   Autocomplete,
@@ -85,6 +85,7 @@ const HiringPortal: React.FC = () => {
   const [favoritesOnly, setFavoritesOnly] = useState<boolean>(false);
 
   const [bootcamp, setBootcamp] = useState<Bootcamp>((queryParams.get("bootcamp") as Bootcamp) || "FSE");
+  const prevBootcampRef = useRef<Bootcamp>(bootcamp);
 
   // fsd filters
   const [databaseTechnologies, setDatabaseTech] = useState<string[]>([]);
@@ -96,9 +97,35 @@ const HiringPortal: React.FC = () => {
   const {
     data: students,
     isLoading: isLoadingStudents,
-    refetch,
   } = hooks.useStudents(filters);
-  const [studentsData, setStudentsData] = useState<Student[]>([]);
+  
+  // Filter and sort students client-side (backend doesn't filter by bootcamp)
+  const studentsData = useMemo((): Student[] => {
+    if (!students || !Array.isArray(students)) {
+      return [];
+    }
+    
+    // Filter by bootcamp on the frontend
+    // FSE includes both FSE and FSW students
+    const filteredByBootcamp = students.filter(student => {
+      if (bootcamp === "FSE") {
+        return student.bootcamp === "FSE" || student.bootcamp === "FSW";
+      }
+      return student.bootcamp === bootcamp;
+    });
+    
+    // Sort by priority, then alphabetically by name
+    const sorted = filteredByBootcamp.reduce<Record<number, Student[]>>((updated, current) => {
+      const priority = current.priority;
+      updated[priority] = [...(updated[priority] || []), current];
+      return updated;
+    }, {});
+
+    const grouped = Object.values(sorted);
+    return grouped.flatMap((group) =>
+      group.sort((a, b) => a.name.localeCompare(b.name))
+    );
+  }, [students, bootcamp]);
 
   // uix animations
   const [openOverlay, setOpenOverlay] = useState<number>(-1);
@@ -151,12 +178,7 @@ const HiringPortal: React.FC = () => {
     openOverlay === -1 ? enableScroll() : disableScroll();
   }, [openOverlay]);
 
-  useEffect(() => {
-    const queryParams = new URLSearchParams(location.search);
-    setBootcamp((queryParams.get("bootcamp") as Bootcamp) || "FSE");
-  }, [location]);
-
-  const reset = (): void => {
+  const reset = (newBootcamp: Bootcamp): void => {
     setLanguages([]);
     setProjectTypes([]);
     setFavoritesOnly(false);
@@ -166,39 +188,27 @@ const HiringPortal: React.FC = () => {
     setDataVisualization([]);
     setFilters({
       favorite: false,
-      bootcamp,
+      bootcamp: newBootcamp,
     });
   };
 
+  // Handle bootcamp changes from URL
   useEffect(() => {
-    reset();
-    setFilters({ bootcamp, favorite: false });
-    searchLog({ user, bootcamp });
-    refetch();
-  }, [bootcamp]);
+    const queryParams = new URLSearchParams(location.search);
+    const newBootcamp = (queryParams.get("bootcamp") as Bootcamp) || "FSE";
+    
+    // Only update if bootcamp actually changed (use ref to avoid dependency issues)
+    if (newBootcamp !== prevBootcampRef.current) {
+      prevBootcampRef.current = newBootcamp;
+      setBootcamp(newBootcamp);
+      reset(newBootcamp);
+      searchLog({ user, bootcamp: newBootcamp });
+    }
+  }, [location.search]);
 
   useEffect(() => {
     portalAccessed({ user });
   }, [user]);
-
-  useEffect(() => {
-    if (students && Array.isArray(students)) {
-      const sorted = students.reduce<Record<number, Student[]>>((updated, current) => {
-        const priority = current.priority;
-        updated[priority] = [...(updated[priority] || []), current];
-
-        return updated;
-      }, {});
-
-      const grouped = Object.values(sorted);
-
-      const data = grouped.flatMap((group) =>
-        group.sort((a, b) => a.name.localeCompare(b.name))
-      );
-
-      setStudentsData(data);
-    }
-  }, [students]);
 
   return (
     <div className={"hiring-portal-wrapper"}>
@@ -277,7 +287,7 @@ const HiringPortal: React.FC = () => {
                   Filter By
                 </Typography>
                 <Typography
-                  onClick={() => reset()}
+                  onClick={() => reset(bootcamp)}
                   fontWeight={800}
                   fontSize={isSM ? 11 : 14}
                   variant="h6"
@@ -494,7 +504,7 @@ const HiringPortal: React.FC = () => {
                       cloudPlatforms,
                       dataVisualizationTools,
                     });
-                    refetch();
+                    // React Query auto-refetches when filters change via queryKey
                   }}
                 >
                   Show Results
@@ -553,7 +563,7 @@ const HiringPortal: React.FC = () => {
             <Loader SELogo />
           ) : (
             <>
-              {students && Array.isArray(students) && students.length > 0 ? (
+              {studentsData.length > 0 ? (
                 studentsData.map((props, index) => (
                   <Grid
                     sx={{
